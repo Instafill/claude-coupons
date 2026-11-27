@@ -1,25 +1,26 @@
 // A dotted world, generated once from Natural Earth's 110m land (world-atlas) with d3-geo's
 // geoContains, so the page draws a map without shipping any geo library. One string per row of
 // latitude, 2.5 degrees apart from 80N down to 57.5S; each hex digit is four 2.5-degree cells
-// of longitude starting at 180W, and a set bit is land.
+// of longitude starting at 180W, and a set bit is land. Russia is left out: its cells are water
+// (a cell it shares with another country keeps its dot; Crimea stays, as Ukraine).
 export const LAND_STEP = 2.5;
 export const LAND_TOP = 80;
 export const LAND_ROWS = [
-  "000000007ff7ffff8003e000000700000000",
-  "000000c00787ffff00020000000040000000",
-  "00000018ff007fff00000003001ff801d000",
-  "00000375af003ffe0000000408fffff0c000",
-  "01fe007f23783ffe0000f0001bffffffff08",
-  "c3fffff7fe5c1fe00003ff1ffbffffffffff",
-  "27fffffffa781f01c00f3cffffffffffffff",
-  "03ffffffe2080e00003effffffffffffffbf",
-  "07f9ffffc0700000003e4ffffffffffffc60",
-  "00601fffe07e000002063fffffffffff0180",
-  "02000ffffe7f80000210fffffffffffc0380",
-  "000007fffe7fc0000bbfffffffffffff8200",
-  "000007fffff8400000ffffffffffffff4000",
-  "000003fffffc200001ffffffffffffff0000",
-  "000003fffffa000001fbf5e7fffffffe0000",
+  "000000007ff7ffff8003e000000000000000",
+  "000000c00787ffff00020000000000000000",
+  "00000018ff007fff00000000000000000000",
+  "00000375af003ffe00000000000000000000",
+  "01fe007f23783ffe0000f000000000000000",
+  "03fffff7fe5c1fe00003f000000000000000",
+  "07fffffffa781f01c00f3800000000000000",
+  "03ffffffe2080e00003ef800000000000000",
+  "07f9ffffc0700000003e4000000000000000",
+  "00601fffe07e000002063800100000000000",
+  "02000ffffe7f80000210f800ff0000e00000",
+  "000007fffe7fc0000bbffe1fffcde1e00000",
+  "000007fffff8400000ffff3ffffffffc0000",
+  "000003fffffc200001ffff1ffffffffc0000",
+  "000003fffffa000001fbf4c7fffffff80000",
   "000003fffff000000f9de067fffffff08000",
   "000003ffffc000000f12dff7ffffff608000",
   "000001ffff8000000f041ff3ffffff910000",
