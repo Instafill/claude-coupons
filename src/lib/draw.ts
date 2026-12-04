@@ -1,3 +1,4 @@
+import { sponsorFor } from "@/lib/sponsors";
 import crypto from "crypto";
 import { Document, Types } from "mongoose";
 
@@ -1133,6 +1134,14 @@ async function visit(id: string, user: SessionUser | null, fresh = false) {
 }
 
 /** The room's view for this visitor, as an object (the page's first render, and after an action). */
+/** The slug of a draw's sponsor, for the room's sponsor line; undefined for none. */
+export async function sponsorOf(id: string): Promise<string | undefined> {
+  if (!Types.ObjectId.isValid(id)) return undefined;
+  await dbConnect();
+  const draw = await Draw.findById(id).select("sponsor").lean<{ sponsor?: string }>();
+  return draw?.sponsor;
+}
+
 export async function roomFor(
   id: string,
   user: SessionUser | null,
@@ -1614,6 +1623,8 @@ export interface OpenInput {
   send?: boolean;
   /** Announced ahead: the room stays shut, with a countdown, until this moment. */
   opensAt?: Date;
+  /** The draw's sponsor, a slug from src/lib/sponsors.ts. */
+  sponsor?: string;
 }
 
 /** Makes sure an address can be signed in by link: a confirmed watch row with an enter token. */
@@ -1719,6 +1730,7 @@ export async function openDraw(input: OpenInput): Promise<OpenResult> {
       deal,
       drawAt,
       opensAt: input.opensAt,
+      sponsor: input.sponsor,
       claimSeconds: input.claimSeconds ?? CLAIM_SECONDS,
       test: Boolean(test),
       everyone: Boolean(input.everyone && !test),
@@ -1809,6 +1821,7 @@ export async function sendInvites(
     everyone: !!draw.everyone,
     opensAt: draw.opensAt ? new Date(draw.opensAt) : undefined,
     reminder,
+    sponsor: sponsorFor(draw.sponsor),
   };
 
   const preview = Array.isArray(only);

@@ -1,6 +1,7 @@
 import sgMail from "@sendgrid/mail";
 
 import { aNoun, Deal, capitalize, dealLink, numberWord } from "@/lib/deals";
+import { type Sponsor, sponsorFor } from "@/lib/sponsors";
 import { KITCUT, KITCUT_FILMS, type KitCutFilm, filmStill, filmUrl, kitcutUrl } from "@/lib/kitcut";
 
 // Must stay on claudecoupons.com, and is not configurable on purpose. A sign-in link for
@@ -260,6 +261,8 @@ export interface DrawInvite {
   opensAt?: Date;
   /** The short "starting in 10 minutes, the room is open" nudge instead of the invite. */
   reminder?: boolean;
+  /** Who sponsors the draw; KitCut when unset. */
+  sponsor?: Sponsor;
 }
 
 // Pictures in the show invite. Served from the site's public/email folder, so they exist once
@@ -324,9 +327,9 @@ function calendarUrl(deal: Deal, draw: DrawInvite, roomUrl: string): string {
   const end = new Date(draw.drawAt.getTime() + 15 * 60 * 1000);
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${deal.name} live draw - claudecoupons.com`,
+    text: `${deal.name} live draw, sponsored by ${sponsorFor(draw.sponsor?.slug).name} - claudecoupons.com`,
     dates: `${stamp(start)}/${stamp(end)}`,
-    details: `Be in the room when the draw starts: ${roomUrl}`,
+    details: `Be in the room when the draw starts: ${roomUrl}\n\nThis draw is sponsored by ${sponsorFor(draw.sponsor?.slug).name}: ${sponsorFor(draw.sponsor?.slug).headline} ${sponsorFor(draw.sponsor?.slug).url("draw-calendar")}`,
   });
   return `https://calendar.google.com/calendar/render?${params}`;
 }
@@ -395,6 +398,7 @@ export function showCalendar(deal: Deal, draw: DrawInvite, email: string, enterU
     return out.join("\r\n");
   };
   const spots = `${draw.spots} ${draw.spots === 1 ? "free week" : "free weeks"} of ${deal.name} Pro`;
+  const sponsor = sponsorFor(draw.sponsor?.slug);
   return [
     "BEGIN:VCALENDAR",
     "PRODID:-//claudecoupons.com//live draw//EN",
@@ -406,11 +410,11 @@ export function showCalendar(deal: Deal, draw: DrawInvite, email: string, enterU
     `DTSTAMP:${stamp(new Date())}`,
     `DTSTART:${stamp(start)}`,
     `DTEND:${stamp(end)}`,
-    `SUMMARY:${text(`${deal.name} live draw: ${spots}`)}`,
+    `SUMMARY:${text(`${deal.name} live draw: ${spots}, sponsored by ${sponsor.name}`)}`,
     `DESCRIPTION:${text(
       `The room opens at the start of this event and the winners are drawn ${
         draw.opensAt ? Math.round((draw.drawAt.getTime() - draw.opensAt.getTime()) / 60000) : 5
-      } minutes later, live. Everyone in the room has the same chance.\n\nYour link to the room: ${enterUrl}`
+      } minutes later, live. Everyone in the room has the same chance.\n\nYour link to the room: ${enterUrl}\n\nThis draw is sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsor.url("draw-calendar")}`
     )}`,
     `LOCATION:${text(enterUrl)}`,
     `URL:${enterUrl}`,
@@ -443,6 +447,8 @@ export function showInviteContent(
   const calendar = calendarUrl(deal, draw, roomUrl);
   const everyone = draw.invited.toLocaleString("en-US");
   const spots = `${draw.spots} ${draw.spots === 1 ? "spot" : "spots"}`;
+  const sponsor = sponsorFor(draw.sponsor?.slug);
+  const sponsorUrl = sponsor.url("draw-email");
 
   const intro = `A Claude subscriber shared a guest pass with us. It works for ${numberWord(draw.spots)} people, so we're giving it away in a live draw: ${spots}, each a free week of Claude Pro.`;
   const fair = `We've invited all ${everyone} people waiting for a Claude pass. It doesn't matter when you joined: everyone in the room when the draw starts has exactly the same chance.`;
@@ -475,13 +481,13 @@ export function showInviteContent(
       `Open the draw room: ${enterUrl}`,
       `Add it to your calendar: ${calendar}`,
       more,
-      `Live draw sponsored by KitCut.ai: ${KITCUT.headline} ${kitcutUrl("draw-email")}`,
+      `Live draw sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsorUrl}`,
       `Stop these emails: ${stopUrl}`,
     ].join("\n\n"),
     html: `
       <div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1f1e1d; font-size: 15px; line-height: 1.5;">
         <span style="display: none; max-height: 0; overflow: hidden;">All ${everyone} people waiting for a Claude pass are invited, and everyone in the room has the same chance.</span>
-        <a href="${kitcutUrl("draw-email")}" style="display: block; margin: 0 0 18px; padding: 7px 12px; border: 1px solid #e6e1d8; border-radius: 8px; font-size: 13px; color: #6e6a63; text-decoration: none; text-align: center;"><img src="https://claudecoupons.com${KITCUT.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Live draw sponsored by <strong style="color: #1f1e1d;">KitCut.ai</strong> &middot; ${KITCUT.headline} <span style="color: #a94f20; font-weight: 600;">${KITCUT.cta} &rarr;</span></a>
+        <a href="${sponsorUrl}" style="display: block; margin: 0 0 18px; padding: 7px 12px; border: 1px solid #e6e1d8; border-radius: 8px; font-size: 13px; color: #6e6a63; text-decoration: none; text-align: center;"><img src="https://claudecoupons.com${sponsor.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Live draw sponsored by <strong style="color: #1f1e1d;">${sponsor.name}</strong> &middot; ${sponsor.headline} <span style="color: #a94f20; font-weight: 600;">${sponsor.cta} &rarr;</span></a>
         <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a94f20;">Live draw &middot; Claude Pro</p>
         <h1 style="margin: 4px 0 2px; font-size: 26px; line-height: 1.2;">You&rsquo;re invited to a live draw</h1>
         <p style="margin: 0 0 18px; font-size: 18px;"><strong>${when}</strong></p>
@@ -525,9 +531,10 @@ export function showReminderContent(
   const lead = `The room is open. The draw starts at ${at}, in about ${minutes} minutes: ${spots}, drawn live.`;
   const rule = "Only people in the room when it starts can win, and everyone there has the same chance. Join with your first name and stay until the room closes: a spot that isn't claimed within a minute is drawn again.";
   const button = `<a href="${enterUrl}" style="display: inline-block; background: #c9642f; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;">Join the room now</a>`;
+  const sponsor = sponsorFor(draw.sponsor?.slug);
   return {
     subject: `Starting in ${minutes} minutes: the live Claude Pro draw room is open`,
-    text: [lead, `Join the room: ${enterUrl}`, rule, "Can't come? Nothing lost: you're invited to the next draw.", `Stop these emails: ${stopUrl}`].join("\n\n"),
+    text: [lead, `Join the room: ${enterUrl}`, rule, "Can't come? Nothing lost: you're invited to the next draw.", `Live draw sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsor.url("draw-reminder")}`, `Stop these emails: ${stopUrl}`].join("\n\n"),
     html: `
       <div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1f1e1d; font-size: 15px; line-height: 1.5;">
         <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a94f20;">Live draw &middot; Claude Pro</p>
@@ -536,6 +543,7 @@ export function showReminderContent(
         <p style="margin: 20px 0;">${button}</p>
         <p style="color: #6e6a63; font-size: 14px;">${rule}</p>
         <p style="color: #6e6a63; font-size: 14px;">Can&rsquo;t come? Nothing lost: you&rsquo;re invited to the next draw.</p>
+        <p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${sponsor.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Live draw sponsored by <a href="${sponsor.url("draw-reminder")}" style="color: #1f1e1d; font-weight: 600;">${sponsor.name}</a> &middot; ${sponsor.headline}</p>
         <p style="color: #6e6a63; font-size: 13px;"><a href="${stopUrl}" style="color: #6e6a63;">Stop these emails</a> &mdash; one click, no questions.</p>
       </div>`,
   };
