@@ -103,6 +103,7 @@ export const FOOTER_FRIENDS: { name: string; url: string; label: string }[] = [
   { name: "VideoMakers", url: "https://videomakers.io", label: "hire an AI video creator" },
   { name: "Who Is Growing", url: "https://whoisgrowing.com", label: "AI growth newsletter" },
   { name: "Instafill.ai", url: "https://instafill.ai", label: "AI form filling" },
+  { name: "Personalized posters", url: "https://postershq.com/", label: "PostersHQ" },
 ];
 
 // The home page's "From our friends" strip. Worded for someone who came here for Claude Code.
