@@ -6,9 +6,11 @@ import { Analytics } from "@vercel/analytics/next";
 
 import KitCutBanner from "@/components/KitCutBanner";
 import KitCutBar from "@/components/KitCutBar";
+import BuildersHqStrip from "@/components/BuildersHqStrip";
 import { getUser } from "@/lib/auth";
 import { OTHER_DEALS } from "@/lib/deals";
 import { FOOTER_FRIENDS } from "@/lib/friends";
+import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, kitcutUrl } from "@/lib/kitcut";
 
 import "./globals.css";
@@ -107,8 +109,10 @@ export default async function RootLayout({
           </nav>
         </header>
 
-        {/* Our other product, on every page but for Google's crawlers: see src/lib/kitcut.ts. */}
+        {/* Our other products, on every page but for Google's crawlers: see src/lib/kitcut.ts
+            and src/lib/buildershq.ts. */}
         {!isGoogle && <KitCutBanner />}
+        {!isGoogle && <BuildersHqStrip />}
 
         <main className="mx-auto max-w-5xl px-5 pb-16">{children}</main>
 
@@ -227,6 +231,12 @@ export default async function RootLayout({
               Also by us: KitCut
             </a>{" "}
             &mdash; {KITCUT.headline} {KITCUT.uses}
+          </p>
+          <p className="mt-1.5">
+            <a className="font-semibold text-accent-dark underline" href={buildershqUrl("footer")} rel="noopener">
+              Also by us: Builders HQ
+            </a>{" "}
+            &mdash; {BUILDERSHQ.headline} Free in beta.
           </p>
         </footer>
         <KitCutBar />

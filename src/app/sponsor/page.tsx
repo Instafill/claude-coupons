@@ -62,7 +62,7 @@ const FAQ = [
   },
   {
     q: "Can someone else sponsor at the same time?",
-    a: "No. One sponsor at a time takes every slot. Until a sponsor signs, they carry KitCut, our own product.",
+    a: "No. One sponsor at a time takes every slot. Until a sponsor signs, they carry our own products, KitCut and Builders HQ.",
   },
   {
     q: "How do I stop?",
@@ -171,7 +171,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
         ))}
       </ul>
       <p className="mt-3 text-[13px] text-muted">
-        See it working now: KitCut fills every slot today. Look at the{" "}
+        See it working now: KitCut and Builders HQ, our own products, fill every slot today. Look at the{" "}
         <Link href="/" className="text-accent-dark underline">
           home page
         </Link>{" "}

@@ -2,6 +2,7 @@ import sgMail from "@sendgrid/mail";
 
 import { aNoun, Deal, capitalize, dealLink, numberWord } from "@/lib/deals";
 import { type Sponsor, sponsorFor } from "@/lib/sponsors";
+import { BUILDERSHQ, type BuildersHqPlacement, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, KITCUT_FILMS, type KitCutFilm, filmStill, filmUrl, kitcutUrl } from "@/lib/kitcut";
 
 // Must stay on claudecoupons.com, and is not configurable on purpose. A sign-in link for
@@ -117,7 +118,10 @@ const KITCUT_EMAIL_TEXT = `
 
 ---
 ${KITCUT.name}: ${KITCUT.headline} ${KITCUT.uses}
-${kitcutUrl("email")}`;
+${kitcutUrl("email")}
+
+${BUILDERSHQ.name}: ${BUILDERSHQ.headline} ${BUILDERSHQ.sources}
+${buildershqUrl("email")}`;
 function kitcutEmailHtml(): string {
   const url = kitcutUrl("email");
   const cell = (f: KitCutFilm) => `
@@ -142,7 +146,35 @@ function kitcutEmailHtml(): string {
             <div style="padding: 4px 16px 16px;">
               <a href="${url}" style="display: inline-block; background: #1f1e1d; color: #fff; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;">${KITCUT.cta} &rarr;</a>
             </div>
-          </div>`;
+          </div>${buildershqEmailHtml("email")}`;
+}
+
+// Builders HQ (src/lib/buildershq.ts), our other product, as one quiet card under KitCut's: a
+// table, because mail clients ignore flex, and the logo absolute, because they have no base URL.
+function buildershqEmailHtml(placement: BuildersHqPlacement): string {
+  return `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 14px; border: 1px solid #e6e1d8; border-radius: 12px;">
+            <tr>
+              <td width="44" valign="top" style="padding: 14px 0 14px 14px;"><img src="https://claudecoupons.com${BUILDERSHQ.logo}" width="32" height="32" alt="" style="display: block; border-radius: 7px;"></td>
+              <td valign="top" style="padding: 12px 14px;">
+                <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #1f1e1d;">${BUILDERSHQ.headline}</p>
+                <p style="margin: 0 0 8px; font-size: 13px; color: #6e6a63;">${BUILDERSHQ.pitch} ${BUILDERSHQ.sources}</p>
+                <a href="${buildershqUrl(placement)}" style="font-size: 14px; font-weight: 600; color: #a94f20; text-decoration: none;">${BUILDERSHQ.cta} &rarr;</a>
+              </td>
+            </tr>
+          </table>`;
+}
+
+// A draw email's line for Builders HQ, only when the draw has no paid sponsor (KitCut, ours,
+// holds the slot then): a paying sponsor bought the draw's slots alone, and a draw Builders HQ
+// sponsors already names it at the top.
+function houseLine(sponsor: Sponsor, placement: "draw-email" | "draw-reminder"): { text: string; html: string } | null {
+  if (sponsor.slug !== "kitcut") return null;
+  const url = buildershqUrl(placement);
+  return {
+    text: `Also by us, Builders HQ: ${BUILDERSHQ.headline} ${url}`,
+    html: `<p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${BUILDERSHQ.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Also by us: <a href="${url}" style="color: #1f1e1d; font-weight: 600;">${BUILDERSHQ.name}</a> &middot; ${BUILDERSHQ.headline}</p>`,
+  };
 }
 
 // Asks someone to confirm they want alerts before a single one is sent. The confirmation
@@ -449,6 +481,7 @@ export function showInviteContent(
   const spots = `${draw.spots} ${draw.spots === 1 ? "spot" : "spots"}`;
   const sponsor = sponsorFor(draw.sponsor?.slug);
   const sponsorUrl = sponsor.url("draw-email");
+  const house = houseLine(sponsor, "draw-email");
 
   const intro = `A Claude subscriber shared a guest pass with us. It works for ${numberWord(draw.spots)} people, so we're giving it away in a live draw: ${spots}, each a free week of Claude Pro.`;
   const fair = `We've invited all ${everyone} people waiting for a Claude pass. It doesn't matter when you joined: everyone in the room when the draw starts has exactly the same chance.`;
@@ -482,6 +515,7 @@ export function showInviteContent(
       `Add it to your calendar: ${calendar}`,
       more,
       `Live draw sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsorUrl}`,
+      ...(house ? [house.text] : []),
       `Stop these emails: ${stopUrl}`,
     ].join("\n\n"),
     html: `
@@ -510,7 +544,8 @@ export function showInviteContent(
             : ""
         }
         <p style="margin: 22px 0;">${button(enterUrl, "Open the draw room")}</p>
-        <p style="color: #6e6a63; font-size: 14px;">${esc(more)}</p>
+        <p style="color: #6e6a63; font-size: 14px;">${esc(more)}</p>${house ? `
+        ${house.html}` : ""}
         <p style="color: #6e6a63; font-size: 13px;">
           <a href="${stopUrl}" style="color: #6e6a63;">Stop these emails</a> &mdash; one click, no questions.
         </p>
@@ -532,9 +567,10 @@ export function showReminderContent(
   const rule = "Only people in the room when it starts can win, and everyone there has the same chance. Join with your first name and stay until the room closes: a spot that isn't claimed within a minute is drawn again.";
   const button = `<a href="${enterUrl}" style="display: inline-block; background: #c9642f; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;">Join the room now</a>`;
   const sponsor = sponsorFor(draw.sponsor?.slug);
+  const house = houseLine(sponsor, "draw-reminder");
   return {
     subject: `Starting in ${minutes} minutes: the live Claude Pro draw room is open`,
-    text: [lead, `Join the room: ${enterUrl}`, rule, "Can't come? Nothing lost: you're invited to the next draw.", `Live draw sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsor.url("draw-reminder")}`, `Stop these emails: ${stopUrl}`].join("\n\n"),
+    text: [lead, `Join the room: ${enterUrl}`, rule, "Can't come? Nothing lost: you're invited to the next draw.", `Live draw sponsored by ${sponsor.name}: ${sponsor.headline} ${sponsor.url("draw-reminder")}`, ...(house ? [house.text] : []), `Stop these emails: ${stopUrl}`].join("\n\n"),
     html: `
       <div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1f1e1d; font-size: 15px; line-height: 1.5;">
         <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a94f20;">Live draw &middot; Claude Pro</p>
@@ -543,7 +579,8 @@ export function showReminderContent(
         <p style="margin: 20px 0;">${button}</p>
         <p style="color: #6e6a63; font-size: 14px;">${rule}</p>
         <p style="color: #6e6a63; font-size: 14px;">Can&rsquo;t come? Nothing lost: you&rsquo;re invited to the next draw.</p>
-        <p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${sponsor.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Live draw sponsored by <a href="${sponsor.url("draw-reminder")}" style="color: #1f1e1d; font-weight: 600;">${sponsor.name}</a> &middot; ${sponsor.headline}</p>
+        <p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${sponsor.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Live draw sponsored by <a href="${sponsor.url("draw-reminder")}" style="color: #1f1e1d; font-weight: 600;">${sponsor.name}</a> &middot; ${sponsor.headline}</p>${house ? `
+        ${house.html}` : ""}
         <p style="color: #6e6a63; font-size: 13px;"><a href="${stopUrl}" style="color: #6e6a63;">Stop these emails</a> &mdash; one click, no questions.</p>
       </div>`,
   };

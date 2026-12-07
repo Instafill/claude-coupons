@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import LiveDrawClient from "@/components/draw/LiveDrawClient";
 import { getUser } from "@/lib/auth";
 import { placeForRequest, roomFor, seedFor, sponsorOf } from "@/lib/draw";
-import { KITCUT } from "@/lib/kitcut";
 import { sponsorFor } from "@/lib/sponsors";
 
 // A live draw's room. Invited people land here from the email (the link signs them in on the
@@ -32,9 +31,9 @@ export default async function DrawPage({ params }: { params: Promise<{ id: strin
     // Wider than the site's reading column: the room and its chat use the screen, centred, never
     // wider than it (the 3rem leaves room for a scrollbar, so nothing scrolls sideways).
     <div id="draw-room" className="relative left-1/2 w-[min(1440px,calc(100vw-3rem))] -translate-x-1/2 pt-1">
-      {/* The layout's KitCut banner and sticky bar would push the room below the fold and sit
-          on top of it; on this page only, they step aside. */}
-      <style>{`body:has(#draw-room) [aria-label="${KITCUT.label}"] { display: none; }`}</style>
+      {/* The layout's house ads (KitCut's banner, the Builders HQ strip, the sticky bar) would push
+          the room below the fold and sit on top of it; on this page only, they step aside. */}
+      <style>{`body:has(#draw-room) [data-house-ad] { display: none; }`}</style>
       {/* In their place, one thin line: the draw's sponsor (KitCut, our own product, when none). */}
       <a
         href={sponsor.url("draw-room")}

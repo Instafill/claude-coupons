@@ -11,7 +11,7 @@ import { KITCUT, KITCUT_FILMS, kitcutUrl } from "@/lib/kitcut";
 // become a row you swipe, so the banner does not push the board a screen down.
 export default function KitCutBanner() {
   return (
-    <aside aria-label={KITCUT.label} className="mx-auto mb-7 max-w-5xl px-5">
+    <aside aria-label={KITCUT.label} data-house-ad className="mx-auto mb-7 max-w-5xl px-5">
       <div className="rounded-2xl border-2 border-accent bg-surface p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div className="flex flex-col gap-1.5">

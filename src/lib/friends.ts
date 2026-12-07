@@ -94,12 +94,11 @@ export const FRIENDS: Friend[] = [
   },
 ];
 
-// The site-wide footer's "Friends" block: short labels, Mister Blocks first. KitCut has its
-// own footer line already, so it is not repeated here.
+// The site-wide footer's "Friends" block: short labels, Mister Blocks first. KitCut and
+// Builders HQ have their own footer lines already, so they are not repeated here.
 export const FOOTER_FRIENDS: { name: string; url: string; label: string }[] = [
   { name: "Mister Blocks", url: "https://misterblocks.com", label: "LEGO AI build ideas" },
   { name: "InstaShare", url: "https://instashare.to", label: "share a Claude Code session" },
-  { name: "BuildersHQ", url: "https://buildershq.net", label: "SEO and traffic data MCP" },
   { name: "VideoMakers", url: "https://videomakers.io", label: "hire an AI video creator" },
   { name: "Who Is Growing", url: "https://whoisgrowing.com", label: "AI growth newsletter" },
   { name: "Instafill.ai", url: "https://instafill.ai", label: "AI form filling" },
@@ -107,6 +106,7 @@ export const FOOTER_FRIENDS: { name: string; url: string; label: string }[] = [
 ];
 
 // The home page's "From our friends" strip. Worded for someone who came here for Claude Code.
+// Builders HQ is ours and has its own strip under the banner on every page, so it is not here.
 export const HOME_FRIENDS: { name: string; url: string; line: string }[] = [
   {
     name: "Mister Blocks",
@@ -117,11 +117,6 @@ export const HOME_FRIENDS: { name: string; url: string; line: string }[] = [
     name: "InstaShare",
     url: "https://instashare.to",
     line: "Send a Claude Code session to a teammate as one link, with API keys and local paths scrubbed out.",
-  },
-  {
-    name: "BuildersHQ",
-    url: "https://buildershq.net",
-    line: "Give Claude your Search Console, keyword and traffic numbers through a single MCP server.",
   },
   {
     name: "Who Is Growing",
