@@ -42,10 +42,6 @@ const FAQ = [
     a: "Your week starts within one working day of payment, or on the date you ask for. Reply to the receipt with your logo, a headline, one line of pitch and the link. We write nothing in your name you have not seen.",
   },
   {
-    q: "Can someone else sponsor at the same time?",
-    a: "No. One sponsor a week, booked in the order people pay; if your week is taken we tell you the next free one. Weeks nobody has booked carry our own products, Builders HQ and KitCut.",
-  },
-  {
     q: "Is it a subscription?",
     a: `No. One payment, no renewal. Two weeks for $${SPONSOR_TWO_WEEKS_USD} run back to back, or apart if you ask: email ${SPONSOR_EMAIL}.`,
   },
