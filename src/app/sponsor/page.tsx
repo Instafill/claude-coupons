@@ -76,7 +76,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
   const bw = W / TRAFFIC.daily.length;
 
   return (
-    <article className="mx-auto mt-4 max-w-3xl">
+    <article className="mt-4">
       {thanks && (
         <p className="mb-6 rounded-xl border border-good/30 bg-[#eaf6ef] px-4 py-3 font-semibold text-good">
           Thank you, your week is booked. Reply to the Stripe receipt with your logo, headline, one line of pitch and your
@@ -88,7 +88,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
       <h1 className="mt-2 text-[32px] leading-[1.15] font-bold sm:text-[40px]">
         Be the brand people see while they wait for <span className="text-accent">Claude Pro</span>.
       </h1>
-      <p className="mt-4 text-[17px] text-muted">
+      <p className="mt-4 max-w-3xl text-[17px] text-muted">
         People come here for a free week of Claude Pro, join the draw list and gather in a live room to watch the winners
         drawn. Sponsor a week and they see you everywhere they look.
       </p>
@@ -204,7 +204,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
       </p>
 
       <h2 className="mt-10 text-[22px] font-bold">Questions</h2>
-      <dl className="mt-4 space-y-5">
+      <dl className="mt-4 max-w-3xl space-y-5">
         {FAQ.map((f) => (
           <div key={f.q}>
             <dt className="font-semibold">{f.q}</dt>
