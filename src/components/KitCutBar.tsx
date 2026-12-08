@@ -38,7 +38,7 @@ const ADS: BarAd[] = [
     headlineShort: BUILDERSHQ.headlineShort,
     more: BUILDERSHQ.short,
     href: buildershqUrl("stickybar"),
-    cta: "Add to Claude",
+    cta: "Add it",
   },
   {
     key: "kitcutBarHiddenUntil",
