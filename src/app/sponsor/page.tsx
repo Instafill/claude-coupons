@@ -4,16 +4,24 @@ import Link from "next/link";
 import { peopleServed } from "@/lib/draw";
 import { queueSize } from "@/lib/queue";
 import { SITE_URL } from "@/lib/seo";
-import { SPONSOR_CHECKOUT_URL, SPONSOR_EMAIL, SPONSOR_PRICE_USD, TRAFFIC } from "@/lib/sponsor";
+import {
+  SPONSOR_EMAIL,
+  SPONSOR_TWO_WEEKS_CHECKOUT_URL,
+  SPONSOR_TWO_WEEKS_USD,
+  SPONSOR_WEEK_CHECKOUT_URL,
+  SPONSOR_WEEK_USD,
+  TRAFFIC,
+} from "@/lib/sponsor";
 
-// The page that sells the sponsorship (src/lib/sponsor.ts): the slots KitCut fills today, to one
-// company at a time. The audience numbers are live from the database; the traffic is the
-// Vercel snapshot in sponsor.ts, dated on the page so nobody reads it as live.
+// The page that sells the sponsorship (src/lib/sponsor.ts): one sponsor a week, the offer first
+// and short, then the proof. The list size is live from the database, so the page never claims a
+// round number the list has not reached; the traffic is the Vercel snapshot in sponsor.ts, dated
+// on the page so nobody reads it as live.
 
 export const dynamic = "force-dynamic";
 
 const TITLE = "Sponsor ClaudeCoupons.com - reach people trying Claude Pro";
-const DESCRIPTION = `Sponsor the live Claude Pro draws and every page of ClaudeCoupons.com: ${TRAFFIC.last30.visitors.toLocaleString("en-US")} visitors a month, an email list invited to every draw. $${SPONSOR_PRICE_USD} a month, one sponsor at a time.`;
+const DESCRIPTION = `Sponsor the live Claude Pro draws and every page of ClaudeCoupons.com: ${TRAFFIC.last30.visitors.toLocaleString("en-US")} visitors a month, an email list invited to every draw. $${SPONSOR_WEEK_USD} for a week, one sponsor at a time.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -24,33 +32,6 @@ export const metadata: Metadata = {
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-const PLACEMENTS = [
-  {
-    title: "The banner at the top of every page",
-    body: "Your headline, your pitch, a button, and up to four pictures or silent video clips, between the header and the page, on the home page, every code board and every blog post.",
-  },
-  {
-    title: "Every live draw is yours",
-    body: "“Live draw sponsored by you” sits at the top of every draw room, where people wait through the countdown, chat and watch the winners drawn.",
-  },
-  {
-    title: "Every draw invite email",
-    body: "The same sponsor line goes into the invite each person on the list gets before every draw, with your link.",
-  },
-  {
-    title: "The bar that follows readers down",
-    body: "A slim bar with your logo, headline and button stays at the foot of the screen as people scroll.",
-  },
-  {
-    title: "The confirmation email and the footer",
-    body: "A card with your pitch and pictures under every sign-up confirmation, and a line in the footer of every page.",
-  },
-  {
-    title: "The draw videos on YouTube",
-    body: "Each draw goes up on the Claude Coupons YouTube channel, with you named as the sponsor in its description.",
-  },
-];
-
 const FAQ = [
   {
     q: "Who reads this site?",
@@ -58,15 +39,15 @@ const FAQ = [
   },
   {
     q: "How soon does it go live?",
-    a: "Within one working day of payment. Reply to the receipt with your logo, a headline, one line of pitch and the link, and pictures or short clips if you have them. We write nothing in your name you have not seen.",
+    a: "Your week starts within one working day of payment, or on the date you ask for. Reply to the receipt with your logo, a headline, one line of pitch and the link. We write nothing in your name you have not seen.",
   },
   {
     q: "Can someone else sponsor at the same time?",
-    a: "No. One sponsor at a time takes every slot. Until a sponsor signs, they carry our own products, Builders HQ and KitCut.",
+    a: "No. One sponsor a week, booked in the order people pay; if your week is taken we tell you the next free one. Weeks nobody has booked carry our own products, Builders HQ and KitCut.",
   },
   {
-    q: "How do I stop?",
-    a: `It renews monthly and you can stop any time: email ${SPONSOR_EMAIL} and it ends with the month you have paid for.`,
+    q: "Is it a subscription?",
+    a: `No. One payment, no renewal. Two weeks for $${SPONSOR_TWO_WEEKS_USD} run back to back, or apart if you ask: email ${SPONSOR_EMAIL}.`,
   },
   {
     q: "Is there anything you will not run?",
@@ -77,9 +58,17 @@ const FAQ = [
 export default async function SponsorPage({ searchParams }: { searchParams: Promise<{ thanks?: string }> }) {
   const [{ thanks }, onList, served] = await Promise.all([searchParams, queueSize("claude"), peopleServed("claude")]);
 
-  const buyHref =
-    SPONSOR_CHECKOUT_URL ||
-    `mailto:${SPONSOR_EMAIL}?subject=${encodeURIComponent("ClaudeCoupons.com sponsorship")}`;
+  const mail = (what: string) => `mailto:${SPONSOR_EMAIL}?subject=${encodeURIComponent(`ClaudeCoupons.com sponsorship: ${what}`)}`;
+  const weekHref = SPONSOR_WEEK_CHECKOUT_URL || mail("one week");
+  const twoWeeksHref = SPONSOR_TWO_WEEKS_CHECKOUT_URL || mail("two weeks");
+  // What one week buys, in the order a sponsor values it. Every line is something the site does.
+  const WEEK = [
+    { b: "Top of every page, 7 days.", t: "Your card first in the “Sponsored by” block, on the home page, every board and every blog post." },
+    { b: "A live draw in your name.", t: "“Live draw sponsored by you” in the draw room, where people wait out the countdown and watch winners drawn." },
+    { b: `2 draw emails to ${fmt(onList)} people.`, t: "Your line in the invite and the reminder sent to everyone on the draw list." },
+    { b: "Every sign-up confirmation.", t: "Your card in the confirmation email each new person on the list gets that week." },
+    { b: "The YouTube live stream.", t: "Named as the draw’s sponsor on the live stream and in its description." },
+  ];
 
   const max = Math.max(...TRAFFIC.daily);
   const W = 640;
@@ -90,8 +79,8 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
     <article className="mx-auto mt-4 max-w-3xl">
       {thanks && (
         <p className="mb-6 rounded-xl border border-good/30 bg-[#eaf6ef] px-4 py-3 font-semibold text-good">
-          Thank you - you are the sponsor. Reply to the Stripe receipt with your logo, headline, pitch and link, and it goes
-          live within one working day.
+          Thank you, your week is booked. Reply to the Stripe receipt with your logo, headline, one line of pitch and your
+          link, and it goes live within one working day.
         </p>
       )}
 
@@ -100,9 +89,54 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
         Be the brand people see while they wait for <span className="text-accent">Claude Pro</span>.
       </h1>
       <p className="mt-4 text-[17px] text-muted">
-        Every week people come here for a free week of Claude Pro, sign up to the list and gather in a live room to watch the
-        winners drawn. One sponsor has the whole site to itself: the top of every page, every draw, every invite email.
+        People come here for a free week of Claude Pro, join the draw list and gather in a live room to watch the winners
+        drawn. Sponsor a week and they see you everywhere they look.
       </p>
+
+      {/* The sticky house bar would sit over the buy buttons; on this page it steps aside. */}
+      <style>{`body:has(#buy) [role="complementary"][data-house-ad] { display: none; }`}</style>
+      <section id="buy" className="mt-7 rounded-2xl border-2 border-accent bg-surface p-5 sm:p-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="text-[40px] leading-none font-bold">
+            ${SPONSOR_WEEK_USD}
+            <span className="text-[18px] font-semibold text-muted"> one week</span>
+          </p>
+          <p className="text-[14px] text-muted">One payment, no subscription. One sponsor a week.</p>
+        </div>
+        <ul className="mt-5 space-y-2.5">
+          {WEEK.map((w) => (
+            <li key={w.b} className="flex gap-2.5 text-[15px] leading-snug">
+              <span aria-hidden="true" className="mt-0.5 flex-none font-bold text-good">&#10003;</span>
+              <span>
+                <strong>{w.b}</strong> <span className="text-muted">{w.t}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href={weekHref}
+            rel="noopener"
+            className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-accent px-6 py-3 text-[17px] font-semibold text-white no-underline transition-colors hover:bg-accent-dark"
+          >
+            Sponsor a week: ${SPONSOR_WEEK_USD} <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href={twoWeeksHref}
+            rel="noopener"
+            className="inline-flex w-fit items-center gap-1.5 rounded-lg border-2 border-accent px-5 py-2.5 text-[16px] font-semibold text-accent-dark no-underline transition-colors hover:bg-paper"
+          >
+            Two weeks: ${SPONSOR_TWO_WEEKS_USD}
+            <span className="text-[13px] font-normal text-muted">(save ${2 * SPONSOR_WEEK_USD - SPONSOR_TWO_WEEKS_USD})</span>
+          </a>
+        </div>
+        <p className="mt-4 text-[12px] text-muted">
+          Paid securely through Stripe. Live within one working day. Questions first?{" "}
+          <a className="text-accent-dark underline" href={`mailto:${SPONSOR_EMAIL}`}>
+            {SPONSOR_EMAIL}
+          </a>
+        </p>
+      </section>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
@@ -161,48 +195,13 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
         </p>
       </section>
 
-      <h2 className="mt-10 text-[22px] font-bold">What the sponsor gets</h2>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-        {PLACEMENTS.map((p) => (
-          <li key={p.title} className="rounded-xl border border-line bg-surface p-4">
-            <p className="font-semibold">{p.title}</p>
-            <p className="mt-1 text-[14px] text-muted">{p.body}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 text-[13px] text-muted">
-        See it working now: Builders HQ and KitCut, our own products, fill every slot today. Look at the{" "}
+      <p className="mt-6 text-[13px] text-muted">
+        See the spot now: the{" "}
         <Link href="/" className="text-accent-dark underline">
-          home page
-        </Link>{" "}
-        and its banner.
+          “Sponsored by” block at the top of every page
+        </Link>
+        . Weeks nobody has booked carry our own products.
       </p>
-
-      <section className="mt-10 rounded-2xl border-2 border-accent bg-surface p-5 sm:p-7">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-[12px] font-semibold tracking-wider text-accent-dark uppercase">One sponsor at a time</p>
-            <p className="mt-1 text-[40px] leading-none font-bold">
-              ${SPONSOR_PRICE_USD}
-              <span className="text-[18px] font-semibold text-muted"> / month</span>
-            </p>
-            <p className="mt-2 text-[14px] text-muted">Every slot above. Monthly, stop any time. Live within one working day.</p>
-          </div>
-          <a
-            href={buyHref}
-            rel="noopener"
-            className="inline-flex w-fit flex-none items-center gap-1.5 rounded-lg bg-accent px-6 py-3 text-[17px] font-semibold text-white no-underline transition-colors hover:bg-accent-dark"
-          >
-            Become the sponsor <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-        <p className="mt-4 text-[12px] text-muted">
-          Paid securely through Stripe. Questions first?{" "}
-          <a className="text-accent-dark underline" href={`mailto:${SPONSOR_EMAIL}`}>
-            {SPONSOR_EMAIL}
-          </a>
-        </p>
-      </section>
 
       <h2 className="mt-10 text-[22px] font-bold">Questions</h2>
       <dl className="mt-4 space-y-5">

@@ -1,17 +1,24 @@
-// The sponsorship on sale at /sponsor: the slots KitCut fills today (src/lib/kitcut.ts), sold to
-// one company at a time for $500 a month, paid through KitCut's Stripe account (the owner's call,
-// 2026-11-01). A paying sponsor is swapped in by hand, in kitcut.ts's words and pictures.
+// The sponsorship on sale at /sponsor, sold by the week from 2026-12-07 (the owner's call; it was
+// $500 a month): one week for $250, or two weeks for $399, one-time payments through KitCut's
+// Stripe account. A week is the first card of the "Sponsored by" block on every page, a live
+// draw in the sponsor's name (Draw.sponsor, src/lib/sponsors.ts), two draw emails to the whole
+// list, the card in every sign-up confirmation sent that week, and a mention on the draw's
+// YouTube live stream. A paying sponsor is swapped in by hand.
 //
 // The traffic below is a snapshot of Vercel Web Analytics (production, bots excluded), taken
 // 2026-11-01: the site has no Vercel token at runtime, so the page cannot read it live. Re-take
 // it with Builders HQ `site_traffic` (source vercel, site claudecoupons.com) and paste it here.
 
-export const SPONSOR_PRICE_USD = 500;
+export const SPONSOR_WEEK_USD = 250;
+export const SPONSOR_TWO_WEEKS_USD = 399;
 
-// A Stripe Payment Link for the "ClaudeCoupons.com sponsorship" product ($500/month) on KitCut's
-// account (plink_1UXCAYA5T9Z7Ve5ewkYX45Ky). It sends the buyer back to /sponsor?thanks=1.
-// Empty: the button writes an email instead.
-export const SPONSOR_CHECKOUT_URL = "https://buy.stripe.com/3cI5kC7UL1DA0kUeF34wM09";
+// Stripe Payment Links on KitCut's account (acct_1EIe6HA5T9Z7Ve5e), one-time prices, made
+// 2026-12-07: plink_1UkCFVA5T9Z7Ve5eFCVMs3Ra ($250, 1 week) and plink_1UkCGtA5T9Z7Ve5eNWjhJiFP
+// ($399, 2 weeks). Both ask for a business name, send an invoice PDF and return the buyer to
+// /sponsor?thanks=1. Empty: the button writes an email instead. The old $500/month link
+// (plink_1UXCAYA5T9Z7Ve5ewkYX45Ky) is no longer on the page.
+export const SPONSOR_WEEK_CHECKOUT_URL = "https://buy.stripe.com/fZu4gy4Iz5TQ7NmbsR4wM0a";
+export const SPONSOR_TWO_WEEKS_CHECKOUT_URL = "https://buy.stripe.com/bJe4gy2Ar2HEaZygNb4wM0b";
 
 export const SPONSOR_EMAIL = "hello@claudecoupons.com";
 

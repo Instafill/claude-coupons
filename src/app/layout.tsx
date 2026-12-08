@@ -37,7 +37,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-5">
+        <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
           <Link
             href="/"
             className="flex items-center gap-2 text-[19px] font-bold no-underline"
@@ -68,6 +68,10 @@ export default async function RootLayout({
             </Link>
             <Link href="/submit" className="hover:text-accent-dark">
               Share a code
+            </Link>
+            {/* The sponsorship is on sale (src/lib/sponsor.ts): one link from every page. */}
+            <Link href="/sponsor" className="font-semibold text-accent-dark hover:text-accent">
+              Sponsor
             </Link>
             {user ? (
               <>
@@ -112,9 +116,9 @@ export default async function RootLayout({
             src/components/SponsorBlock.tsx. */}
         {!isGoogle && <SponsorBlock />}
 
-        <main className="mx-auto max-w-5xl px-5 pb-16">{children}</main>
+        <main className="mx-auto max-w-6xl px-5 pb-16">{children}</main>
 
-        <footer className="mx-auto max-w-5xl border-t border-line px-5 pt-6 pb-10 text-[13px] text-muted">
+        <footer className="mx-auto max-w-6xl border-t border-line px-5 pt-6 pb-10 text-[13px] text-muted">
           <p>
             ClaudeCoupons.com is a community exchange for{" "}
             <a

@@ -18,7 +18,7 @@ export const BUILDERSHQ = {
   // Sold as an SEO MCP (the owner's call, 2026-12-07): the words a Claude user searches for.
   headline: "The SEO MCP for Claude: your rankings, keywords and traffic.",
   // the phone form of the headline (the sponsor block and the sticky bar), two lines at most
-  headlineShort: "The SEO MCP for Claude.",
+  headlineShort: "Your rankings and keywords, in Claude.",
   pitch: "Ask Claude about your rankings, keywords and traffic, and it answers from your real numbers.",
   sources: "Google Search Console, Bing, Keyword Planner, YouTube and site traffic. Free in beta.",
   // the short form, where the full line does not fit (the sticky bar)
