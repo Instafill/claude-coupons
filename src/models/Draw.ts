@@ -73,7 +73,7 @@ export interface IDraw extends Document {
   drawAt: Date;
   /** A draw announced ahead: until then the page shows a countdown and nobody can join. */
   opensAt?: Date;
-  /** The draw's sponsor (src/lib/sponsors.ts); none means KitCut, our own product. */
+  /** The draw's sponsor (src/lib/sponsors.ts); none means Builders HQ, our own product. */
   sponsor?: string;
   claimSeconds: number;
   status: DrawStatus;

@@ -34,7 +34,7 @@ export default async function DrawPage({ params }: { params: Promise<{ id: strin
       {/* The layout's house ads (KitCut's banner, the Builders HQ strip, the sticky bar) would push
           the room below the fold and sit on top of it; on this page only, they step aside. */}
       <style>{`body:has(#draw-room) [data-house-ad] { display: none; }`}</style>
-      {/* In their place, one thin line: the draw's sponsor (KitCut, our own product, when none). */}
+      {/* In their place, one thin line: the draw's sponsor (Builders HQ, our own product, when none). */}
       <a
         href={sponsor.url("draw-room")}
         target="_blank"

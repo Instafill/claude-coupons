@@ -4,9 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 
-import KitCutBanner from "@/components/KitCutBanner";
 import KitCutBar from "@/components/KitCutBar";
-import BuildersHqStrip from "@/components/BuildersHqStrip";
+import SponsorBlock from "@/components/SponsorBlock";
 import { getUser } from "@/lib/auth";
 import { OTHER_DEALS } from "@/lib/deals";
 import { FOOTER_FRIENDS } from "@/lib/friends";
@@ -24,7 +23,7 @@ export const metadata = {
 } satisfies Metadata;
 
 // Google's crawlers, including the URL Inspection tool so a live test shows what Googlebot gets.
-// They are served the pages without the KitCut banner (the owner's call, 2026-11-01): it fills
+// They are served the pages without the sponsor block (the owner's call, 2026-11-01): it fills
 // the top of every page with another product's words.
 const GOOGLE_CRAWLER =
   /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|APIs-Google/i;
@@ -109,10 +108,9 @@ export default async function RootLayout({
           </nav>
         </header>
 
-        {/* Our other products, on every page but for Google's crawlers: see src/lib/kitcut.ts
-            and src/lib/buildershq.ts. */}
-        {!isGoogle && <KitCutBanner />}
-        {!isGoogle && <BuildersHqStrip />}
+        {/* Sponsored by our own products, on every page but for Google's crawlers: see
+            src/components/SponsorBlock.tsx. */}
+        {!isGoogle && <SponsorBlock />}
 
         <main className="mx-auto max-w-5xl px-5 pb-16">{children}</main>
 
@@ -227,16 +225,16 @@ export default async function RootLayout({
             </ul>
           </div>
           <p className="mt-4">
-            <a className="font-semibold text-accent-dark underline" href={kitcutUrl("footer")} rel="noopener">
-              Also by us: KitCut
-            </a>{" "}
-            &mdash; {KITCUT.headline} {KITCUT.uses}
-          </p>
-          <p className="mt-1.5">
             <a className="font-semibold text-accent-dark underline" href={buildershqUrl("footer")} rel="noopener">
               Also by us: Builders HQ
             </a>{" "}
             &mdash; {BUILDERSHQ.headline} Free in beta.
+          </p>
+          <p className="mt-1.5">
+            <a className="font-semibold text-accent-dark underline" href={kitcutUrl("footer")} rel="noopener">
+              Also by us: KitCut
+            </a>{" "}
+            &mdash; {KITCUT.headline} {KITCUT.uses}
           </p>
         </footer>
         <KitCutBar />

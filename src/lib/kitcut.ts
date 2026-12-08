@@ -1,4 +1,5 @@
-// KitCut (kitcut.ai) is the other product built by whoever runs this site: type one sentence and
+// KitCut (kitcut.ai) is another product built by whoever runs this site (second in the "Sponsored
+// by" block since 2026-12-07, after Builders HQ: src/lib/buildershq.ts): type one sentence and
 // Claude writes, draws, narrates and scores an animated film of it. It needs its first users, so
 // this site promotes it everywhere a reader looks - a banner on every page, a bar that follows
 // the reader down, a footer line, and a card in the watch confirmation email. It is our own
@@ -77,7 +78,7 @@ export function filmClip(f: KitCutFilm): string {
 }
 
 export type KitCutPlacement =
-  "banner" | "stickybar" | "footer" | "email" | "blog" | "draw-room" | "draw-email";
+  "banner" | "stickybar" | "footer" | "email" | "blog" | "draw-room" | "draw-email" | "draw-reminder";
 
 const UTM = (placement: KitCutPlacement) =>
   new URLSearchParams({

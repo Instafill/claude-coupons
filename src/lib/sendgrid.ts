@@ -1,9 +1,9 @@
 import sgMail from "@sendgrid/mail";
 
 import { aNoun, Deal, capitalize, dealLink, numberWord } from "@/lib/deals";
-import { type Sponsor, sponsorFor } from "@/lib/sponsors";
-import { BUILDERSHQ, type BuildersHqPlacement, buildershqUrl } from "@/lib/buildershq";
-import { KITCUT, KITCUT_FILMS, type KitCutFilm, filmStill, filmUrl, kitcutUrl } from "@/lib/kitcut";
+import { HOUSE_SPONSORS, type Sponsor, sponsorFor } from "@/lib/sponsors";
+import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
+import { KITCUT, kitcutUrl } from "@/lib/kitcut";
 
 // Must stay on claudecoupons.com, and is not configurable on purpose. A sign-in link for
 // one domain arriving from another is the shape of a phishing mail and filters score it
@@ -110,70 +110,53 @@ export async function sendMagicLink(email: string, link: string): Promise<void> 
   }
 }
 
-// Our other product (src/lib/kitcut.ts), as a card at the foot of the watch confirmation: after
-// the one thing the email is for, so confirming stays the obvious action. The showcased films are
-// a 2x2 table of stills, each linking to its film on kitcut.ai: a table because mail clients
-// ignore grid and flex. Images are absolute because a mail client has no base URL.
-const KITCUT_EMAIL_TEXT = `
+// The "Sponsored by" card at the foot of the watch confirmation, after the one thing the email is
+// for, so confirming stays the obvious action. Our own products, in the site's order (see
+// src/components/SponsorBlock.tsx): Builders HQ, the SEO MCP, first and fuller, KitCut in one
+// line. Tables, because mail clients ignore flex; images absolute, because they have no base URL.
+const SPONSORED_EMAIL_TEXT = `
 
 ---
-${KITCUT.name}: ${KITCUT.headline} ${KITCUT.uses}
-${kitcutUrl("email")}
+Sponsored by our own products:
 
-${BUILDERSHQ.name}: ${BUILDERSHQ.headline} ${BUILDERSHQ.sources}
-${buildershqUrl("email")}`;
-function kitcutEmailHtml(): string {
-  const url = kitcutUrl("email");
-  const cell = (f: KitCutFilm) => `
-                <td width="50%" valign="top" style="padding: 6px;">
-                  <a href="${filmUrl(f, "email")}" style="text-decoration: none; color: #1f1e1d;"><img src="https://claudecoupons.com${filmStill(f)}" alt="${f.company}, a ${f.kind.toLowerCase()} episode made with KitCut" width="240" style="display: block; width: 100%; height: auto; border: 0; border-radius: 6px;">
-                  <span style="display: block; margin-top: 5px; font-size: 13px; font-weight: 700;">${f.kind}</span>
-                  <span style="display: block; font-size: 12px; color: #6e6a63;">${f.company}</span></a>
-                </td>`;
-  const rows = [KITCUT_FILMS.slice(0, 2), KITCUT_FILMS.slice(2, 4)]
-    .map((r) => `
-              <tr>${r.map(cell).join("")}
-              </tr>`)
-    .join("");
-  return `
-          <div style="margin-top: 28px; border: 2px solid #c9642f; border-radius: 12px; overflow: hidden;">
-            <div style="padding: 14px 16px 4px;">
-              <p style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #1f1e1d;">${KITCUT.headline}</p>
-              <p style="margin: 0; font-size: 14px; color: #6e6a63;">${KITCUT.pitch} <strong style="color: #1f1e1d;">${KITCUT.uses}</strong></p>
-            </div>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding: 6px 10px;">${rows}
-            </table>
-            <div style="padding: 4px 16px 16px;">
-              <a href="${url}" style="display: inline-block; background: #1f1e1d; color: #fff; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;">${KITCUT.cta} &rarr;</a>
-            </div>
-          </div>${buildershqEmailHtml("email")}`;
-}
+${BUILDERSHQ.name}, the SEO MCP: ${BUILDERSHQ.headline} ${BUILDERSHQ.sources}
+${buildershqUrl("email")}
 
-// Builders HQ (src/lib/buildershq.ts), our other product, as one quiet card under KitCut's: a
-// table, because mail clients ignore flex, and the logo absolute, because they have no base URL.
-function buildershqEmailHtml(placement: BuildersHqPlacement): string {
+${KITCUT.name}: ${KITCUT.headline}
+${kitcutUrl("email")}`;
+function sponsoredEmailHtml(): string {
   return `
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 14px; border: 1px solid #e6e1d8; border-radius: 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 28px; border: 1px solid #e6e1d8; border-radius: 12px; border-collapse: separate;">
             <tr>
-              <td width="44" valign="top" style="padding: 14px 0 14px 14px;"><img src="https://claudecoupons.com${BUILDERSHQ.logo}" width="32" height="32" alt="" style="display: block; border-radius: 7px;"></td>
+              <td colspan="2" style="padding: 8px 14px; border-bottom: 1px solid #e6e1d8; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6e6a63;">Sponsored by <span style="font-weight: 400; letter-spacing: 0; text-transform: none;">&middot; our own products</span></td>
+            </tr>
+            <tr>
+              <td width="52" valign="top" style="padding: 14px 0 14px 14px;"><img src="https://claudecoupons.com${BUILDERSHQ.logo}" width="40" height="40" alt="" style="display: block; border-radius: 8px;"></td>
               <td valign="top" style="padding: 12px 14px;">
-                <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #1f1e1d;">${BUILDERSHQ.headline}</p>
-                <p style="margin: 0 0 8px; font-size: 13px; color: #6e6a63;">${BUILDERSHQ.pitch} ${BUILDERSHQ.sources}</p>
-                <a href="${buildershqUrl(placement)}" style="font-size: 14px; font-weight: 600; color: #a94f20; text-decoration: none;">${BUILDERSHQ.cta} &rarr;</a>
+                <p style="margin: 0; font-size: 12px; font-weight: 600; color: #a94f20;">${BUILDERSHQ.name}</p>
+                <p style="margin: 2px 0 4px; font-size: 16px; font-weight: 700; color: #1f1e1d;">${BUILDERSHQ.headline}</p>
+                <p style="margin: 0 0 10px; font-size: 13px; color: #6e6a63;">${BUILDERSHQ.sources}</p>
+                <a href="${buildershqUrl("email")}" style="display: inline-block; background: #c9642f; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">${BUILDERSHQ.cta} &rarr;</a>
               </td>
+            </tr>
+            <tr>
+              <td width="52" valign="top" style="padding: 12px 0 12px 20px; border-top: 1px solid #e6e1d8;"><img src="https://claudecoupons.com${KITCUT.logo}" width="24" height="24" alt="" style="display: block; border-radius: 5px;"></td>
+              <td valign="top" style="padding: 12px 14px; border-top: 1px solid #e6e1d8; font-size: 13px; color: #6e6a63;"><strong style="color: #1f1e1d;">${KITCUT.name}</strong> &middot; ${KITCUT.headline} <a href="${kitcutUrl("email")}" style="color: #a94f20; font-weight: 600; text-decoration: none;">${KITCUT.cta} &rarr;</a></td>
             </tr>
           </table>`;
 }
 
-// A draw email's line for Builders HQ, only when the draw has no paid sponsor (KitCut, ours,
-// holds the slot then): a paying sponsor bought the draw's slots alone, and a draw Builders HQ
-// sponsors already names it at the top.
+// A draw email's line for our other product, when one of ours holds the draw's sponsor slot (no
+// sponsor means Builders HQ): a paying sponsor bought the draw's slots alone.
 function houseLine(sponsor: Sponsor, placement: "draw-email" | "draw-reminder"): { text: string; html: string } | null {
-  if (sponsor.slug !== "kitcut") return null;
-  const url = buildershqUrl(placement);
+  if (!HOUSE_SPONSORS.has(sponsor.slug)) return null;
+  const other =
+    sponsor.slug === "buildershq"
+      ? { name: KITCUT.name, logo: KITCUT.logo, headline: KITCUT.headline, url: kitcutUrl(placement) }
+      : { name: BUILDERSHQ.name, logo: BUILDERSHQ.logo, headline: BUILDERSHQ.headline, url: buildershqUrl(placement) };
   return {
-    text: `Also by us, Builders HQ: ${BUILDERSHQ.headline} ${url}`,
-    html: `<p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${BUILDERSHQ.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Also by us: <a href="${url}" style="color: #1f1e1d; font-weight: 600;">${BUILDERSHQ.name}</a> &middot; ${BUILDERSHQ.headline}</p>`,
+    text: `Also by us, ${other.name}: ${other.headline} ${other.url}`,
+    html: `<p style="color: #6e6a63; font-size: 13px;"><img src="https://claudecoupons.com${other.logo}" width="14" height="14" alt="" style="vertical-align: -2px; border-radius: 3px;">&nbsp; Also by us: <a href="${other.url}" style="color: #1f1e1d; font-weight: 600;">${other.name}</a> &middot; ${other.headline}</p>`,
   };
 }
 
@@ -209,7 +192,7 @@ export async function sendWatchConfirmation(
       subject: deal.liveDraw
         ? `Confirm your place in line for ${deal.name} ${deal.nounPlural}`
         : `Confirm you want ${deal.name} ${deal.noun} alerts`,
-      text: `${ask}\n\nConfirm here:\n${confirmUrl}\n\n${promise} If this wasn't you, ignore this email and nothing further will be sent.${KITCUT_EMAIL_TEXT}`,
+      text: `${ask}\n\nConfirm here:\n${confirmUrl}\n\n${promise} If this wasn't you, ignore this email and nothing further will be sent.${SPONSORED_EMAIL_TEXT}`,
       html: `
         <div style="font-family: system-ui, sans-serif; max-width: 520px; margin: 0 auto; color: #1f1e1d;">
           <h2 style="color: #c9642f;">One click and you&rsquo;re ${deal.liveDraw ? "in line" : "watching"}</h2>
@@ -221,7 +204,7 @@ export async function sendWatchConfirmation(
             ${promise.replace(/'/g, "&rsquo;")} We don&rsquo;t share your address, and every email carries a
             one-click link to stop.
           </p>
-          <p style="color: #6e6a63; font-size: 13px;">If this wasn&rsquo;t you, ignore this email &mdash; nothing further will be sent.</p>${kitcutEmailHtml()}
+          <p style="color: #6e6a63; font-size: 13px;">If this wasn&rsquo;t you, ignore this email &mdash; nothing further will be sent.</p>${sponsoredEmailHtml()}
         </div>`,
     });
   } catch (error) {

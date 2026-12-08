@@ -7,8 +7,8 @@ import { KITCUT, kitcutUrl } from "@/lib/kitcut";
 
 // A slim bar that slides up from the bottom once the reader has scrolled past the banner at the
 // top, so our own products are still in view further down a long board. It carries one product a
-// page view and takes turns between KitCut and Builders HQ (src/lib/buildershq.ts), so neither
-// is shown twice in a row. Closing it hides that product for a few days in this browser
+// page view and takes turns between Builders HQ (src/lib/buildershq.ts), first, and KitCut, so
+// neither is shown twice in a row. Closing it hides that product for a few days in this browser
 // (localStorage) and the other one takes its turns; where storage is blocked it simply comes back
 // next visit.
 const HIDE_DAYS = 3;
@@ -30,16 +30,6 @@ interface BarAd {
 
 const ADS: BarAd[] = [
   {
-    key: "kitcutBarHiddenUntil",
-    logo: KITCUT.logo,
-    label: KITCUT.label,
-    by: "KitCut, by us:",
-    headline: KITCUT.headline,
-    more: KITCUT.usesShort,
-    href: kitcutUrl("stickybar"),
-    cta: "Try KitCut",
-  },
-  {
     key: "buildershqBarHiddenUntil",
     logo: BUILDERSHQ.logo,
     label: BUILDERSHQ.label,
@@ -49,6 +39,16 @@ const ADS: BarAd[] = [
     more: BUILDERSHQ.short,
     href: buildershqUrl("stickybar"),
     cta: "Add to Claude",
+  },
+  {
+    key: "kitcutBarHiddenUntil",
+    logo: KITCUT.logo,
+    label: KITCUT.label,
+    by: "KitCut, by us:",
+    headline: KITCUT.headline,
+    more: KITCUT.usesShort,
+    href: kitcutUrl("stickybar"),
+    cta: "Try KitCut",
   },
 ];
 
