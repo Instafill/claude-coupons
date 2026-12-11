@@ -23,7 +23,7 @@ export const POSTERSHQ = {
   logo: "/postershq-logo.png",
 };
 
-export type PostersHqPlacement = "banner" | "stickybar" | "footer" | "email" | "friends";
+export type PostersHqPlacement = "banner" | "stickybar" | "footer" | "email" | "friends" | "draw-room";
 
 export function postershqUrl(placement: PostersHqPlacement): string {
   const utm = new URLSearchParams({
