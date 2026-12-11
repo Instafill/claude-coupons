@@ -410,9 +410,19 @@ function LiveChat({
                   <div className="min-w-0 flex-1">
                     <p className="text-[15px] leading-snug break-words">
                       <span className={`mr-1.5 font-semibold ${mine ? "text-accent-dark" : "text-muted"}`}>
+                        {line.giver && (
+                          <span className="mr-0.5" title="Shared today's pass" aria-label="Shared today's pass">
+                            👑
+                          </span>
+                        )}
                         {line.name}
                         {person && <span className="ml-1 font-normal">{person.flag}</span>}
                       </span>
+                      {line.giver && (
+                        <span className="mr-1.5 rounded bg-amber-100 px-1 py-px align-[1px] text-[10px] font-bold tracking-wide text-amber-800 uppercase">
+                          Shared the pass
+                        </span>
+                      )}
                       {line.host && (
                         <span className="mr-1.5 rounded bg-accent px-1 py-px align-[1px] text-[10px] font-bold tracking-wide text-white uppercase">
                           Host

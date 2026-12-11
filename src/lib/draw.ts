@@ -429,6 +429,15 @@ export function cleanName(raw: unknown): string {
 
 export type DrawResult = { ok: true } | { ok: false; error: string; status: number };
 
+/**
+ * Whether this person shared one of the draw's passes. The room thanks them: a crown on their
+ * chat lines and a greeting when they come in (the owner's call, 2026-12-11).
+ */
+async function gavePass(passIds: Types.ObjectId[] | undefined, userId: string): Promise<boolean> {
+  if (!passIds?.length || !Types.ObjectId.isValid(userId)) return false;
+  return !!(await Pass.exists({ _id: { $in: passIds }, submitterUserId: new Types.ObjectId(userId) }));
+}
+
 export async function joinDraw(
   id: string,
   user: SessionUser,
@@ -483,8 +492,12 @@ export async function joinDraw(
     });
     // The arrival goes in the chat, so the room feels people coming in.
     const tile = result.upsertedId?.toString();
+    const giver = await gavePass(draw.passIds, user.id).catch(() => false);
+    const passes = draw.passIds?.length === 1 ? "today's Claude pass" : "a Claude pass for today";
     await postSystem(draw._id, [
-      { at: now.getTime(), event: "joined", tile, name, text: `👋 ${name} joined from ${place.city}` },
+      giver
+        ? { at: now.getTime(), event: "joined", tile, name, text: `👑 Welcome, ${name}! ${name} shared ${passes}: every spot you can win comes from them. Thank you, ${name}!` }
+        : { at: now.getTime(), event: "joined", tile, name, text: `👋 ${name} joined from ${place.city}` },
     ]).catch((error) => console.error("Draw chat line failed:", error));
   }
   forget(id);
@@ -645,6 +658,8 @@ export interface ChatLine {
   name?: string;
   text: string;
   host?: boolean;
+  /** Said by someone who shared one of the draw's passes: the room shows a crown. */
+  giver?: boolean;
   event?: string;
   /** Taken down by the host: a page that showed it removes it. */
   hidden?: boolean;
@@ -912,6 +927,7 @@ function chatLine(m: IDrawMessage): ChatLine {
     name: m.name,
     text: m.hidden ? "" : m.text,
     host: m.host || undefined,
+    giver: m.giver || undefined,
     event: m.event,
     hidden: m.hidden || undefined,
   };
@@ -1231,15 +1247,16 @@ export async function postChat(id: string, user: SessionUser, raw: unknown): Pro
   await dbConnect();
   const [draw, entrant] = await Promise.all([
     Draw.findById(id)
-      .select("status closedAt chatClosedAt")
-      .lean<Pick<LeanDraw, "status" | "closedAt" | "chatClosedAt">>(),
+      .select("status closedAt chatClosedAt passIds")
+      .lean<Pick<LeanDraw, "status" | "closedAt" | "chatClosedAt" | "passIds">>(),
     DrawEntrant.findOne({ drawId: id, userId: user.id }).lean<LeanEntrant>(),
   ]);
   if (!draw) return { ok: false, error: "This draw doesn't exist.", status: 404 };
   if (!chatOpen(draw)) return { ok: false, error: "The chat for this draw has closed.", status: 409 };
 
-  let speaker: { tile?: string; name: string; host?: boolean };
-  if (entrant) speaker = { tile: entrant._id.toString(), name: entrant.name };
+  let speaker: { tile?: string; name: string; host?: boolean; giver?: boolean };
+  if (entrant)
+    speaker = { tile: entrant._id.toString(), name: entrant.name, giver: (await gavePass(draw.passIds, user.id)) || undefined };
   else if ((await accessTo(id, user.email)) === "spectator")
     speaker = { name: user.name?.trim().split(/\s+/)[0]?.slice(0, 20) || "Host", host: true };
   else return { ok: false, error: "Join the draw to chat.", status: 403 };
@@ -1359,6 +1376,7 @@ export async function chatRecord(id: string) {
     kind: m.kind,
     name: m.name,
     host: m.host || undefined,
+    giver: m.giver || undefined,
     event: m.event,
     text: m.text,
     hidden: m.hidden || undefined,

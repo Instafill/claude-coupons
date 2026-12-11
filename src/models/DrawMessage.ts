@@ -25,6 +25,8 @@ export interface IDrawMessage extends Document {
   text: string;
   /** Said by a spectator: the people running the draw. */
   host?: boolean;
+  /** Said by someone who shared one of the draw's passes: shown with a crown. */
+  giver?: boolean;
   /** For the room's own lines: what happened (joined, won, claimed, released, ...). */
   event?: string;
   /** Taken down by the host. Kept, but no room shows it. */
@@ -44,6 +46,7 @@ const DrawMessageSchema = new Schema<IDrawMessage>(
     name: { type: String },
     text: { type: String, required: true, maxlength: 400 },
     host: { type: Boolean },
+    giver: { type: Boolean },
     event: { type: String },
     hidden: { type: Boolean },
     reactions: [{ _id: false, userId: String, emoji: String }],
