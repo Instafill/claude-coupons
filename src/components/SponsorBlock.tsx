@@ -3,11 +3,13 @@ import Link from "next/link";
 
 import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, kitcutUrl } from "@/lib/kitcut";
+import { POSTERSHQ, postershqUrl } from "@/lib/postershq";
 import { SPONSOR_WEEK_USD } from "@/lib/sponsor";
 
 // The "Sponsored by" block at the top of every page (the layout places it between the header and
-// the page): two equal cards, Builders HQ (the SEO MCP) first, then KitCut (the owner's call,
-// 2026-12-07). A paying sponsor takes the first card for its week, by hand. The header's right
+// the page): Builders HQ (the SEO MCP) first, then KitCut (the owner's call, 2026-12-07), then
+// PostersHQ (2026-12-11). Three columns on a wide screen; from sm to lg the first two share a row
+// and PostersHQ takes the row under them. A paying sponsor takes the first card for its week, by hand. The header's right
 // side sells that week, so everyone who sees the block sees the spot is for sale.
 interface Card {
   href: string;
@@ -38,6 +40,22 @@ const CARDS: Card[] = [
     sub: KITCUT.pitch,
     cta: KITCUT.cta,
   },
+  {
+    href: postershqUrl("banner"),
+    logo: POSTERSHQ.logo,
+    name: `${POSTERSHQ.name} · Custom posters`,
+    headline: POSTERSHQ.headline,
+    headlineShort: POSTERSHQ.headline,
+    sub: POSTERSHQ.pitch,
+    cta: POSTERSHQ.cta,
+  },
+];
+
+// each card's dividers: stacked on a phone, two then one from sm, three in a row from lg
+const EDGE = [
+  "",
+  "border-t border-line sm:border-t-0 sm:border-l",
+  "border-t border-line sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l",
 ];
 
 export default function SponsorBlock() {
@@ -53,13 +71,13 @@ export default function SponsorBlock() {
             Your brand here: ${SPONSOR_WEEK_USD} a week &rarr;
           </Link>
         </p>
-        <div className="grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {CARDS.map((c) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+          {CARDS.map((c, i) => (
             <a
               key={c.href}
               href={c.href}
               rel="noopener"
-              className="group flex items-center gap-3.5 p-4 text-ink no-underline transition-colors hover:bg-paper sm:items-stretch sm:p-5"
+              className={`group flex items-center gap-3.5 p-4 text-ink no-underline transition-colors hover:bg-paper sm:items-stretch sm:p-5 ${EDGE[i] || ""}`}
             >
               <Image src={c.logo} alt="" width={44} height={44} className="h-9 w-9 flex-none rounded-lg sm:h-11 sm:w-11" />
               <span className="flex min-w-0 flex-1 flex-col leading-snug">
