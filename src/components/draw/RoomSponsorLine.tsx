@@ -16,7 +16,7 @@ export interface RoomSponsorEntry {
   cta: string;
 }
 
-const TURN_MS = 8000;
+const TURN_MS = 10_000;
 const FADE_MS = 300;
 
 export default function RoomSponsorLine({ entries }: { entries: RoomSponsorEntry[] }) {
