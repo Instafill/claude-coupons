@@ -4,6 +4,7 @@ import { aNoun, Deal, capitalize, dealLink, numberWord } from "@/lib/deals";
 import { HOUSE_SPONSORS, type Sponsor, sponsorFor } from "@/lib/sponsors";
 import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, kitcutUrl } from "@/lib/kitcut";
+import { POSTERSHQ, postershqUrl } from "@/lib/postershq";
 
 // Must stay on claudecoupons.com, and is not configurable on purpose. A sign-in link for
 // one domain arriving from another is the shape of a phishing mail and filters score it
@@ -112,8 +113,8 @@ export async function sendMagicLink(email: string, link: string): Promise<void> 
 
 // The "Sponsored by" card at the foot of the watch confirmation, after the one thing the email is
 // for, so confirming stays the obvious action. Our own products, in the site's order (see
-// src/components/SponsorBlock.tsx): Builders HQ, the SEO MCP, first and fuller, KitCut in one
-// line. Tables, because mail clients ignore flex; images absolute, because they have no base URL.
+// src/components/SponsorBlock.tsx): Builders HQ, the SEO MCP, first and fuller, then KitCut and
+// PostersHQ in a line each. Tables, because mail clients ignore flex; images absolute, because they have no base URL.
 const SPONSORED_EMAIL_TEXT = `
 
 ---
@@ -123,7 +124,10 @@ ${BUILDERSHQ.name}, the SEO MCP: ${BUILDERSHQ.headline} ${BUILDERSHQ.sources}
 ${buildershqUrl("email")}
 
 ${KITCUT.name}: ${KITCUT.headline}
-${kitcutUrl("email")}`;
+${kitcutUrl("email")}
+
+${POSTERSHQ.name}: ${POSTERSHQ.headline} ${POSTERSHQ.short}
+${postershqUrl("email")}`;
 function sponsoredEmailHtml(): string {
   return `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 28px; border: 1px solid #e6e1d8; border-radius: 12px; border-collapse: separate;">
@@ -142,6 +146,10 @@ function sponsoredEmailHtml(): string {
             <tr>
               <td width="52" valign="top" style="padding: 12px 0 12px 20px; border-top: 1px solid #e6e1d8;"><img src="https://claudecoupons.com${KITCUT.logo}" width="24" height="24" alt="" style="display: block; border-radius: 5px;"></td>
               <td valign="top" style="padding: 12px 14px; border-top: 1px solid #e6e1d8; font-size: 13px; color: #6e6a63;"><strong style="color: #1f1e1d;">${KITCUT.name}</strong> &middot; ${KITCUT.headline} <a href="${kitcutUrl("email")}" style="color: #a94f20; font-weight: 600; text-decoration: none;">${KITCUT.cta} &rarr;</a></td>
+            </tr>
+            <tr>
+              <td width="52" valign="top" style="padding: 12px 0 12px 20px; border-top: 1px solid #e6e1d8;"><img src="https://claudecoupons.com${POSTERSHQ.logo}" width="24" height="24" alt="" style="display: block; border-radius: 5px;"></td>
+              <td valign="top" style="padding: 12px 14px; border-top: 1px solid #e6e1d8; font-size: 13px; color: #6e6a63;"><strong style="color: #1f1e1d;">${POSTERSHQ.name}</strong> &middot; ${POSTERSHQ.headline} ${POSTERSHQ.short} <a href="${postershqUrl("email")}" style="color: #a94f20; font-weight: 600; text-decoration: none;">${POSTERSHQ.cta} &rarr;</a></td>
             </tr>
           </table>`;
 }

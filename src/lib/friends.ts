@@ -23,6 +23,13 @@ export const FRIENDS: Friend[] = [
       "LEGO AI for the bin of loose bricks: snap a photo and it suggests builds made only from the pieces you have, with 3D step-by-step instructions. You can also just ask it for a model. Free.",
   },
   {
+    name: "PostersHQ",
+    url: "https://postershq.com/?utm_source=claudecoupons&utm_medium=friends&utm_campaign=postershq",
+    tag: "Custom posters",
+    blurb:
+      "Personalized posters with their name on top: a giant chart of 628 cars from 63 brands, one kind of car, or every model of one brand. A print-ready file for $19.99, with a free preview first.",
+  },
+  {
     name: "VideoMakers",
     url: "https://videomakers.io/",
     tag: "AI video",
@@ -102,7 +109,6 @@ export const FOOTER_FRIENDS: { name: string; url: string; label: string }[] = [
   { name: "VideoMakers", url: "https://videomakers.io", label: "hire an AI video creator" },
   { name: "Who Is Growing", url: "https://whoisgrowing.com", label: "AI growth newsletter" },
   { name: "Instafill.ai", url: "https://instafill.ai", label: "AI form filling" },
-  { name: "Personalized posters", url: "https://postershq.com/", label: "PostersHQ" },
 ];
 
 // The home page's "From our friends" strip. Worded for someone who came here for Claude Code.

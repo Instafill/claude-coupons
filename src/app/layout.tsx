@@ -11,6 +11,7 @@ import { OTHER_DEALS } from "@/lib/deals";
 import { FOOTER_FRIENDS } from "@/lib/friends";
 import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, kitcutUrl } from "@/lib/kitcut";
+import { POSTERSHQ, postershqUrl } from "@/lib/postershq";
 
 import "./globals.css";
 
@@ -239,6 +240,12 @@ export default async function RootLayout({
               Also by us: KitCut
             </a>{" "}
             &mdash; {KITCUT.headline} {KITCUT.uses}
+          </p>
+          <p className="mt-1.5">
+            <a className="font-semibold text-accent-dark underline" href={postershqUrl("footer")} rel="noopener">
+              Also by us: PostersHQ
+            </a>{" "}
+            &mdash; {POSTERSHQ.headline} {POSTERSHQ.pitch}
           </p>
         </footer>
         <KitCutBar />
