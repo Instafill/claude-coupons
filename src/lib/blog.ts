@@ -853,18 +853,18 @@ const LIVE_GIVEAWAYS: BlogPost = {
 const STATS_IMG = "/blog/giveaway-stats";
 
 const GIVEAWAY_STATS: BlogPost = {
-  slug: "claude-pro-giveaway-stats",
-  title: "Claude Pro giveaway odds: the numbers from 9 live draws",
-  h1: "1 in 9 people who showed up won: what 9 live Claude Pro giveaways tell us",
+  slug: "is-claudecoupons-legit",
+  title: "Is ClaudeCoupons fake? The evidence from 9 live Claude Pro giveaways",
+  h1: "\"I think the website is fake\": the evidence from 9 live Claude Pro giveaways",
   metaDescription:
-    "Real numbers from 9 live Claude Pro guest pass giveaways: your actual odds in the room, when people arrive, the 6-second median claim, 65 countries, and what 81 shared links taught us.",
+    "Someone in today's giveaway room said ClaudeCoupons is fake and the winners are bots. Here is the evidence: every draw on video, the winners, how fast they claimed, your real odds, 65 countries and 21,736 visitors.",
   summary:
-    "Nine live giveaways, 28 free weeks of Claude Pro, 249 different people in the rooms from 65 countries. Here is what the numbers say about your odds, when to show up, and why you should never leave before the room closes.",
+    "Someone in today's room said the site is fake and the winners are bots. Fair question, so here are the numbers: 9 giveaways, 28 winners, every draw on video, and what the data says about who wins, how fast, and your real odds.",
   publishedAt: "2026-12-14T20:00:00Z",
   updatedAt: "2026-12-14T20:00:00Z",
   readingTime: "5 min read",
-  category: "By the numbers",
-  badge: "Real data",
+  category: "Behind the scenes",
+  badge: "With the evidence",
   featured: true,
   tags: ["Claude Pro", "Live giveaway", "Guest passes", "Stats"],
   author: AUTHORS.alex,
@@ -875,10 +875,22 @@ const GIVEAWAY_STATS: BlogPost = {
     "claude guest pass",
     "claude referral link",
     "how to win claude pro",
+    "claudecoupons legit",
+    "is claudecoupons fake",
   ],
-  imageAlt: "A live Claude Pro giveaway room after the draw: all 3 spots claimed, 60 people in the room from 30 countries",
+  imageAlt: "Today's live Claude Pro giveaway room after the draw: all 3 spots claimed, 60 people in the room from 30 countries",
   image: `${STATS_IMG}/og-giveaway-stats.jpg`,
   takeaways: [
+    {
+      mark: "yes",
+      title: "The draws are on video:",
+      text: "giveaways are filmed from inside the room and put on YouTube, every room stays open to read afterwards, and winners have said in the chat that their pass worked.",
+    },
+    {
+      mark: "yes",
+      title: "Winners are people from the list:",
+      text: "on the list a median of 16 days before they won, 20 of 28 wrote in a room's chat, and they came from 17 countries.",
+    },
     {
       mark: "yes",
       title: "Showing up is most of the game:",
@@ -904,6 +916,36 @@ const GIVEAWAY_STATS: BlogPost = {
     secondary: { href: "/submit", label: "Share a spare pass" },
   },
   sections: [
+    {
+      id: "is-it-fake",
+      h2: "\"I think the website is fake\"",
+      body: [
+        "Today's giveaway ended like the eight before it: three winners drawn, all three spots claimed, room closed. A minute later someone in the chat wrote: \"guys i think the website is fake\". Then that the winners were bots, and the question underneath it: if the winners are real people, why didn't they say anything?",
+        "It's a fair thing to ask. You join a room with sixty strangers, a name you don't know gets the prize, and you get nothing. Another person in the room answered before we could, pointing out that nobody here is charged anything, so what would a fake site even get out of it?",
+        "We'd rather show than tell. Here is what we can show, from the site's own records and the recordings.",
+      ],
+    },
+    {
+      id: "the-evidence",
+      h2: "The evidence",
+      bullets: [
+        "Giveaways are filmed from inside the room, countdown, draw and claims, and put on our YouTube channel: six of the nine so far, with today's next. One recording (2 November) broke before the draw.",
+        "Every room stays up after it closes, read-only, with the winners, the map and the whole chat. Anyone can open it, signed in or not.",
+        "Winners are people from the list, not accounts made at draw time. The 28 winners had been on the list for a median of 16 days before they won, up to 72 days. 13 of them had been in more than one room.",
+        "Most winners talk. 20 of the 28 wrote in a room's chat at some point. Winners have confirmed it in the chat right after claiming: \"works for me\" on 1 November, \"yes it worked\" on 4 November.",
+        "To join a room you need the invite sent to an email address you confirmed yourself, and to win you have to be in the room and press Get my pass within 60 seconds. When a winner doesn't, the spot is drawn again in front of everyone. That has happened four times.",
+        "Winners come from 17 countries, from the United States and Brazil to Mongolia, Morocco and Ecuador. The odds in the table below are what you'd expect from a fair draw: whoever happens to be in the room.",
+        "Nothing is for sale to you. Joining the list and the giveaways is free. The site's only income is its sponsor line (a sponsor who pays for a week, or our own products), never the people in the room.",
+      ],
+      bodyAfter: [
+        "What we can't do is make winners speak. Many people win, claim their pass, and close the tab to go and use Claude. That's fine. But we heard the point: from now on we'll ask winners to say hello in the chat when they claim, so the room can see a real person on the other end.",
+      ],
+      callout: {
+        type: "note",
+        title: "Check it yourself",
+        text: "Join the next giveaway, or just open its room and watch without joining. The chat, the draw and the claims happen in front of you, and the recording goes up afterwards.",
+      },
+    },
     {
       id: "nine-giveaways",
       h2: "Nine giveaways in six weeks",
@@ -1082,6 +1124,14 @@ const GIVEAWAY_STATS: BlogPost = {
     },
   ],
   faqs: [
+    {
+      q: "Is ClaudeCoupons legit?",
+      a: "Yes. Giveaways are recorded from the room and published on YouTube, every room stays open to read afterwards, and 28 people from 17 countries have won and claimed a free week of Claude Pro. Joining is free and nothing is sold to you.",
+    },
+    {
+      q: "Are the winners real people?",
+      a: "Yes. Winners must be on the list with an email they confirmed, be in the room at the draw and claim within 60 seconds. They had been on the list for a median of 16 days before winning, and 20 of the 28 wrote in a room's chat.",
+    },
     {
       q: "What are my chances of winning a Claude Pro giveaway?",
       a: "If you are in the room when the draw starts, your chance has been between about 1 in 20 and 1 in 5, depending on how many people came. Of everyone who has ever joined a room, about 1 in 9 has won.",
