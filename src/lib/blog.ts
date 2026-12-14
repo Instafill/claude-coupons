@@ -983,7 +983,7 @@ const GIVEAWAY_STATS: BlogPost = {
     { p: "That spread is the point. If someone were picking winners, they'd look picked. Instead, some won in the same week they joined and others after two months of waiting, which is what you'd expect when a draw only looks at who is in the room. Thirteen of the 28 had been in more than one giveaway room, and they come from 17 countries, from the US and Brazil to Mongolia and Morocco." },
 
     { h2: "You can watch it happen", id: "watch" },
-    { p: "Every giveaway runs in a public room. Anyone can open it and watch without joining, and the room stays up afterwards, read-only, with the winners and the whole chat. We also film each room from the inside: six of the nine recordings are on YouTube. One broke on 2 November, and today's goes up next." },
+    { p: "Every giveaway runs in a public room. Anyone can open it and watch without joining, and the room stays up afterwards, read-only, with the winners and the whole chat. We also film each room from the inside: seven of the nine recordings are on YouTube, including today's, below. One broke on 2 November." },
     {
       image: {
         src: `${STATS_IMG}/room-log.webp`,
@@ -992,6 +992,17 @@ const GIVEAWAY_STATS: BlogPost = {
         width: 760,
         height: 478,
         maxWidth: 507,
+      },
+    },
+    {
+      youtube: {
+        id: "n20xay2EGMY",
+        title: "Free Claude Pro Guest Pass Giveaway: Biggest Live Draw Yet, 59 in the Room (Dec 14, 2026)",
+        caption: "Today's giveaway, recorded from inside the room: the last ten minutes, the draw and all three claims.",
+        uploadDate: "2026-12-14",
+        duration: "PT10M57S",
+        description:
+          "A live Claude Pro guest pass giveaway on claudecoupons.com: 68 people from 32 countries joined, 59 were in the room at the draw, and all three spots were claimed within 40 seconds.",
       },
     },
     { p: "When a winner doesn't claim in time, everyone sees that too. The spot goes back and is drawn again among the people still in the room. It has happened four times so far." },
@@ -1047,7 +1058,7 @@ const GIVEAWAY_STATS: BlogPost = {
     },
 
     { h2: "What we can't prove", id: "cant-prove" },
-    { p: "We can't make winners speak. Plenty of people claim their pass and close the tab to go and use Claude, which is fair enough. So from the next giveaway on, we'll ask winners to say hello in the chat when they claim." },
+    { p: "We can't make winners speak. Plenty of people claim their pass and close the tab to go and use Claude, which is fair enough. So from the next giveaway on, a winner's screen offers a one-tap hello to the room's chat as soon as they have their pass." },
     { p: "And we don't sell you anything. The list and the giveaways are free, and the site's only income is the sponsor line at the top of the page." },
     { p: "In the end, the best evidence is the next giveaway. Join it, or just open the room and watch it happen." },
     { p: "P.S. Every spot in a giveaway is a Claude guest pass someone shared. 81 links have come in so far, and each one gives three people a free week. If you have one, run /passes in Claude Code and share it with us." },
