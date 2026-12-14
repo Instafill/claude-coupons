@@ -123,5 +123,5 @@ await b.js("window.__rec.stop()");
 const stopAt = Date.now();
 while (Date.now() - lastChunk < 2500 && Date.now() - stopAt < 15000) await sleep(500);
 await b.close();
-// No encoding here: the raw segments are converted on kc-local (its RTX 3070), as Alex asked.
+// No encoding here: the raw segments are converted on kc-local (its RTX 3070), as Oleksandr asked.
 console.log(`${new Date().toISOString()} saved ${seg + 1} raw segment(s) next to ${out} (${(bytes / 1e6).toFixed(1)} MB recorded)`);

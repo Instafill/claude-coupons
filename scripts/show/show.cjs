@@ -57,7 +57,7 @@ const HOSTS = [...new Set([OPERATOR, "alex@botmakers.net", "recorder@claudecoupo
     console.log(`room https://claudecoupons.com/draw/${id}  draw at ${at.toISOString()}  invited ${opened.draw.invitedCount}  spots ${opened.draw.spots.length}`);
     console.log(`your watch link: ${opened.spectatorLinks[OPERATOR]}`);
     const log = openSync(`${DIR}/show-recording.log`, "a");
-    // Only the last 10 minutes before the draw are filmed (Alex, 2026-12-14: "record only the last
+    // Only the last 10 minutes before the draw are filmed (Oleksandr, 2026-12-14: "record only the last
     // 10 minutes"); record-later waits, then starts the recorder. FILM_FROM=<minutes> changes it.
     const before = String(Math.min(minutes, Number(process.env.FILM_FROM) || 10));
     spawn(process.execPath, ["--require", `${ROOT}/dns-fix.cjs`, `${ROOT}/scripts/show/record-later.cjs`, id, before], {
