@@ -338,7 +338,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
             <div className="text-xs text-muted text-right">
               <div>Fact-Checked & Verified</div>
-              <div className="font-medium text-ink">September 2026</div>
+              {/* The month the post was last checked: its own updatedAt, never a fixed date. */}
+              <div className="font-medium text-ink">
+                {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
+              </div>
             </div>
           </div>
         </header>
