@@ -28,10 +28,10 @@ and get your own room link). Films and logs go to `SHOW_DIR`, default `~/claudec
    - `<minutes>`: how far out the draw is. 60 to 120 gives people time to see the invite.
    - `SPONSOR`: the paying sponsor's slug from `src/lib/sponsors.ts` (add them there first,
      commit and let it deploy). Leave it out and Builders HQ is named.
-   - It opens the room, prints the room link and your watch link, starts filming at once
-     and sends the invite (with a calendar invitation) to everyone on the list.
-   - Prefer filming from 10 minutes before the draw instead of from now:
-     `record-later.cjs <drawId> 10`, launched detached (PowerShell `Start-Process node ...`).
+   - It opens the room, prints the room link and your watch link, and sends the invite (with
+     a calendar invitation) to everyone on the list. Filming starts by itself 10 minutes before
+     the draw (only the last 10 minutes are recorded; `FILM_FROM=<minutes>` changes that).
+     Keep the computer awake until the room closes.
 7. About 10 minutes before: `$R remind <drawId>` emails everyone invited who is not in the
    room yet. Each person gets it once.
 8. Be in the room as host. You can post links in the chat; nobody else can.

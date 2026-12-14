@@ -3,7 +3,7 @@
 //   node --env-file=.env.local --require ./dns-fix.cjs scripts/show/show.cjs held   Claude links waiting
 //   ... dead <passId> [passId...]   retire links that turned out dead
 //   ... check                       what would happen, nothing sent
-//   ... go <minutes> <passId> [passId...]   open the room N minutes out with those links, film it, send to all
+//   ... go <minutes> <passId> [passId...]   open the room N minutes out with those links, film its last 10 minutes, send to all
 //       (SPONSOR=buildershq in the environment names the draw's sponsor, a slug from src/lib/sponsors.ts)
 //   ... remind <id> | status <id> | chat <id> | close <id>
 // SHOW_OPERATOR=<your email> makes you the host: you watch (never join) and get your own room link.
@@ -57,10 +57,13 @@ const HOSTS = [...new Set([OPERATOR, "alex@botmakers.net", "recorder@claudecoupo
     console.log(`room https://claudecoupons.com/draw/${id}  draw at ${at.toISOString()}  invited ${opened.draw.invitedCount}  spots ${opened.draw.spots.length}`);
     console.log(`your watch link: ${opened.spectatorLinks[OPERATOR]}`);
     const log = openSync(`${DIR}/show-recording.log`, "a");
-    spawn(process.execPath, [`${ROOT}/scripts/show/record-tab.mjs`, opened.spectatorLinks["recorder@claudecoupons.com"], `${DIR}/show.mp4`, String(minutes + 30)], {
-      cwd: DIR, detached: true, stdio: ["ignore", log, log],
+    // Only the last 10 minutes before the draw are filmed (Alex, 2026-12-14: "record only the last
+    // 10 minutes"); record-later waits, then starts the recorder. FILM_FROM=<minutes> changes it.
+    const before = String(Math.min(minutes, Number(process.env.FILM_FROM) || 10));
+    spawn(process.execPath, ["--require", `${ROOT}/dns-fix.cjs`, `${ROOT}/scripts/show/record-later.cjs`, id, before], {
+      cwd: ROOT, env: process.env, detached: true, windowsHide: true, stdio: ["ignore", log, log],
     }).unref();
-    console.log(`filming -> ${DIR}/show-seg0.webm (raw; convert on kc-local)`);
+    console.log(`filming from ${before} min before the draw -> ${DIR}/show-seg0.webm (raw; convert on kc-local)`);
     const t0 = Date.now();
     let total = 0;
     for (;;) {
