@@ -16,6 +16,7 @@ import {
 } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 import { BarChart, ChatQuote, Funnel, Points, StatTiles } from "@/components/blog/BlogFigures";
+import EssayArticle from "@/components/blog/EssayArticle";
 
 // The first post was written into this page (its takeaways, its guest-pass boxes); later posts
 // bring their own through the optional BlogPost fields, and each falls back to what the first
@@ -247,19 +248,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       })),
     },
     // A YouTube video the article plays, with its embed address.
-    ...post.sections.flatMap((section) =>
-      section.youtube
+    ...[
+      ...post.sections.map((section) => section.youtube),
+      ...(post.essay ?? []).map((block) => ("youtube" in block ? block.youtube : undefined)),
+    ].flatMap((youtube) =>
+      youtube
         ? [
             {
               "@context": "https://schema.org",
               "@type": "VideoObject",
-              name: section.youtube.title,
-              description: section.youtube.description,
-              thumbnailUrl: [`https://i.ytimg.com/vi/${section.youtube.id}/hqdefault.jpg`],
-              uploadDate: section.youtube.uploadDate,
-              duration: section.youtube.duration,
-              embedUrl: `https://www.youtube.com/embed/${section.youtube.id}`,
-              url: `https://www.youtube.com/watch?v=${section.youtube.id}`,
+              name: youtube.title,
+              description: youtube.description,
+              thumbnailUrl: [`https://i.ytimg.com/vi/${youtube.id}/hqdefault.jpg`],
+              uploadDate: youtube.uploadDate,
+              duration: youtube.duration,
+              embedUrl: `https://www.youtube.com/embed/${youtube.id}`,
+              url: `https://www.youtube.com/watch?v=${youtube.id}`,
             },
           ]
         : []
@@ -280,6 +284,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ),
   ];
   const related = getRecentPosts(2, post.slug);
+
+  if (post.layout === "essay")
+    return (
+      <>
+        {schemas.map((schema, index) => (
+          <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        ))}
+        <EssayArticle post={post} related={related} />
+      </>
+    );
 
   return (
     <>
