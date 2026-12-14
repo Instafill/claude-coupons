@@ -1115,7 +1115,7 @@ const GIVEAWAY_STATS: BlogPost = {
           note: "Visitors from other sites, last 3 months",
           rows: [
             { label: "Reddit", value: 2022, display: "~2,000", emphasis: true, detail: "reddit.com (1.9K) plus the Reddit app (122)" },
-            { label: "Google app (Android)", value: 857, display: "857" },
+            { label: "Google app", value: 857, display: "857", detail: "The Google app on Android phones" },
             { label: "Google search", value: 425, display: "425" },
             { label: "Bing", value: 372, display: "372" },
             { label: "DuckDuckGo", value: 168, display: "168" },

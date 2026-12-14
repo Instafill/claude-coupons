@@ -31,6 +31,8 @@ export function StatTiles({ stats }: { stats: BlogStat[] }) {
 
 export function BarChart({ chart }: { chart: BlogBarChart }) {
   const max = Math.max(...chart.rows.map((r) => r.value)) || 1;
+  // Room for the longest written value (plus its gap), in characters of the small text.
+  const valueCh = Math.max(...chart.rows.map((r) => String(r.display ?? r.value).length)) + 2;
   return (
     <figure className="my-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <figcaption className="mb-4">
@@ -51,15 +53,20 @@ export function BarChart({ chart }: { chart: BlogBarChart }) {
             >
               {r.label}
             </span>
-            <span className="flex min-w-0 items-center gap-2">
-              <span
-                className="h-5 min-w-1 shrink rounded-r-[4px] bg-accent transition-colors group-hover:bg-accent-dark group-focus:bg-accent-dark"
-                style={{ flexBasis: `${Math.max(1.5, (r.value / max) * 85)}%` }}
-              />
-              <span
-                className={`shrink-0 text-sm tabular-nums ${r.emphasis ? "font-semibold text-ink" : "text-ink"}`}
-              >
-                {r.display ?? r.value}
+            {/* Every bar is measured against the same track: the room for the longest value is
+                kept free on the right, so a long label never squeezes its own bar. */}
+            <span className="block min-w-0" style={{ paddingRight: `${valueCh}ch` }}>
+              <span className="relative block h-5">
+                <span
+                  className="absolute inset-y-0 left-0 rounded-r-[4px] bg-accent transition-colors group-hover:bg-accent-dark group-focus:bg-accent-dark"
+                  style={{ width: `${Math.max(1, (r.value / max) * 100)}%` }}
+                />
+                <span
+                  className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap pl-2 text-sm tabular-nums ${r.emphasis ? "font-semibold text-ink" : "text-ink"}`}
+                  style={{ left: `${Math.max(1, (r.value / max) * 100)}%` }}
+                >
+                  {r.display ?? r.value}
+                </span>
               </span>
             </span>
             {r.detail && (
