@@ -6,7 +6,7 @@
 // YouTube live stream. A paying sponsor is swapped in by hand.
 //
 // The traffic below is a snapshot of Vercel Web Analytics (production, bots excluded), taken
-// 2026-11-01: the site has no Vercel token at runtime, so the page cannot read it live. Re-take
+// 2026-12-13: the site has no Vercel token at runtime, so the page cannot read it live. Re-take
 // it with Builders HQ `site_traffic` (source vercel, site claudecoupons.com) and paste it here.
 
 export const SPONSOR_WEEK_USD = 250;
@@ -23,27 +23,25 @@ export const SPONSOR_TWO_WEEKS_CHECKOUT_URL = "https://buy.stripe.com/bJe4gy2Ar2
 export const SPONSOR_EMAIL = "hello@claudecoupons.com";
 
 export const TRAFFIC = {
-  takenOn: "2026-11-01",
-  last30: { visitors: 7486, pageviews: 15808, desktopShare: 0.8 },
-  last61: { visitors: 12005, pageviews: 26149 },
+  takenOn: "2026-12-13",
+  last30: { visitors: 6581, pageviews: 23080, desktopShare: 0.8 },
+  last61: { visitors: 15387, pageviews: 44834 },
   // the top countries over the last 30 days, by visitors
   countries: [
-    { code: "US", name: "United States", visitors: 2256 },
-    { code: "SG", name: "Singapore", visitors: 1705 },
-    { code: "BR", name: "Brazil", visitors: 280 },
-    { code: "IN", name: "India", visitors: 273 },
-    { code: "ID", name: "Indonesia", visitors: 269 },
-    { code: "DE", name: "Germany", visitors: 234 },
-    { code: "VN", name: "Vietnam", visitors: 139 },
-    { code: "PL", name: "Poland", visitors: 136 },
-    { code: "GB", name: "United Kingdom", visitors: 127 },
-    { code: "CA", name: "Canada", visitors: 115 },
+    { code: "US", name: "United States", visitors: 2623 },
+    { code: "CA", name: "Canada", visitors: 363 },
+    { code: "ID", name: "Indonesia", visitors: 335 },
+    { code: "BR", name: "Brazil", visitors: 297 },
+    { code: "VN", name: "Vietnam", visitors: 272 },
+    { code: "IN", name: "India", visitors: 269 },
+    { code: "JP", name: "Japan", visitors: 198 },
+    { code: "DE", name: "Germany", visitors: 155 },
+    { code: "EG", name: "Egypt", visitors: 147 },
+    { code: "GB", name: "United Kingdom", visitors: 110 },
   ],
-  // visitors per day, 2026-09-02 to 2026-11-01
+  // visitors per day, 2026-10-14 to 2026-12-13
   daily: [
-    120, 97, 161, 87, 80, 90, 73, 89, 74, 95, 85, 54, 79, 81, 100, 107, 83, 63, 80, 121, 210, 220, 263, 243,
-    248, 243, 336, 345, 225, 277, 297, 239, 227, 194, 190, 219, 198, 162, 234, 301, 205, 212, 212, 276, 245,
-    268, 305, 329, 356, 310, 292, 309, 181, 224, 215, 216, 286, 263, 275, 336, 381,
+    212, 276, 245, 268, 305, 329, 356, 310, 292, 309, 181, 224, 215, 216, 286, 263, 275, 336, 381, 578, 339, 397, 302, 247, 246, 210, 219, 343, 277, 193, 176, 309, 244, 231, 261, 196, 170, 166, 164, 137, 171, 155, 189, 177, 237, 198, 147, 130, 161, 203, 134, 301, 311, 284, 277, 261, 227, 209, 393, 296, 242,
   ],
-  dailyFrom: "2026-09-02",
+  dailyFrom: "2026-10-14",
 };

@@ -31,11 +31,13 @@ export const metadata: Metadata = {
 };
 
 const fmt = (n: number) => n.toLocaleString("en-US");
+const shortDay = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 const FAQ = [
   {
     q: "Who reads this site?",
-    a: "People about to try a paid AI tool: developers and builders who want Claude Pro and Claude Code, mostly on desktop, mostly from the US, Singapore, Brazil, India and Europe. Most arrive from Reddit, from their draw invites in Gmail and from search.",
+    a: "People about to try a paid AI tool: developers and builders who want Claude Pro and Claude Code, mostly on desktop, mostly from the US and Canada, then Indonesia, Brazil, Vietnam, India, Japan and Europe. Most arrive from Reddit, from their draw invites in Gmail and from search.",
   },
   {
     q: "How soon does it go live?",
@@ -162,7 +164,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
           viewBox={`0 0 ${W} ${H}`}
           className="mt-3 h-auto w-full"
           role="img"
-          aria-label={`Visitors a day from ${TRAFFIC.dailyFrom} to ${TRAFFIC.takenOn}: from about 100 a day in early September to ${fmt(TRAFFIC.daily[TRAFFIC.daily.length - 1])} on ${TRAFFIC.takenOn}.`}
+          aria-label={`Visitors a day from ${TRAFFIC.dailyFrom} to ${TRAFFIC.takenOn}: between ${fmt(Math.min(...TRAFFIC.daily))} and ${fmt(max)} a day.`}
         >
           {TRAFFIC.daily.map((v, i) => {
             const h = Math.max(2, (v / max) * (H - 4));
@@ -174,8 +176,8 @@ export default async function SponsorPage({ searchParams }: { searchParams: Prom
           })}
         </svg>
         <div className="mt-1 flex justify-between text-[11px] text-muted">
-          <span>Sep 2</span>
-          <span>Nov 1</span>
+          <span>{shortDay(TRAFFIC.dailyFrom)}</span>
+          <span>{shortDay(TRAFFIC.takenOn)}</span>
         </div>
         <p className="mt-3 text-[13px] text-muted">
           Top countries, last 30 days:{" "}
