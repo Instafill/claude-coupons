@@ -15,6 +15,7 @@ import {
   getRecentPosts,
 } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
+import { BarChart, ChatQuote, Funnel, Points, StatTiles } from "@/components/blog/BlogFigures";
 
 // The first post was written into this page (its takeaways, its guest-pass boxes); later posts
 // bring their own through the optional BlogPost fields, and each falls back to what the first
@@ -61,14 +62,17 @@ function TableCell({ col, row, index }: { col: BlogTableColumn; row: BlogTableRo
 
 function Figure({ img, fallbackLabel }: { img: BlogImage; fallbackLabel: string }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-xs">
+    <figure
+      className="mx-auto overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-xs"
+      style={img.maxWidth ? { maxWidth: img.maxWidth + 18 } : undefined}
+    >
       <div className="overflow-hidden rounded-xl bg-paper">
         <Image
           src={img.src}
           alt={img.alt}
           width={img.width ?? 1200}
           height={img.height ?? 675}
-          sizes="(min-width: 1024px) 896px, 100vw"
+          sizes={img.maxWidth ? `(min-width: 640px) ${img.maxWidth}px, 100vw` : "(min-width: 1024px) 896px, 100vw"}
           className="w-full h-auto object-contain rounded-lg border border-line/40"
         />
       </div>
@@ -447,6 +451,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </p>
               )}
 
+              {section.quote && <ChatQuote quote={section.quote} />}
+
               {/* Body Paragraphs */}
               {section.body && (
                 <div className="space-y-4 text-ink leading-relaxed">
@@ -463,6 +469,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   ))}
                 </ul>
               )}
+
+              {section.stats && <StatTiles stats={section.stats} />}
+              {section.points && <Points points={section.points} />}
+              {section.funnel && <Funnel steps={section.funnel.steps} caption={section.funnel.caption} />}
+              {section.charts?.map((chart) => <BarChart key={chart.title} chart={chart} />)}
 
               {/* A YouTube video, played in place. youtube-nocookie: no YouTube cookies until
                   the reader presses play. Lazy, so it costs nothing until it is scrolled to. */}

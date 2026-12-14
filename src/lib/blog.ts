@@ -30,6 +30,8 @@ export interface BlogImage {
   height?: number;
   /** The word before the caption: "Verified" (the default in a section), "Screenshot"... */
   label?: string;
+  /** Widest it is shown, in CSS px, so a picture is never blown up past its own pixels. */
+  maxWidth?: number;
 }
 
 /** A film played in the article. Also emitted as a VideoObject, so it can surface in
@@ -61,6 +63,47 @@ export interface BlogYouTube {
   description: string;
 }
 
+/** A headline number: "28" over "free weeks of Claude Pro given away". */
+export interface BlogStat {
+  value: string;
+  label: string;
+}
+
+/** One series of horizontal bars, its value written at each bar's end. */
+export interface BlogBarChart {
+  title: string;
+  note?: string;
+  rows: {
+    label: string;
+    value: number;
+    /** What is written at the bar's end; the value when unset. */
+    display?: string;
+    /** Shown on hover or focus. */
+    detail?: string;
+    emphasis?: boolean;
+  }[];
+  caption?: string;
+}
+
+/** A step of a funnel: the count and its share of the step before. */
+export interface BlogFunnelStep {
+  value: string;
+  label: string;
+  rate?: string;
+}
+
+/** A line someone wrote, quoted large. */
+export interface BlogQuote {
+  text: string;
+  who: string;
+}
+
+/** A short titled point, shown as a card in a grid. */
+export interface BlogPoint {
+  title: string;
+  text: string;
+}
+
 export interface BlogTakeaway {
   mark: "yes" | "no";
   title: string;
@@ -83,6 +126,11 @@ export interface BlogPostSection {
   /** Paragraphs shown after the section's table or steps rather than before them. */
   bodyAfter?: string[];
   bullets?: string[];
+  quote?: BlogQuote;
+  stats?: BlogStat[];
+  points?: BlogPoint[];
+  charts?: BlogBarChart[];
+  funnel?: { steps: BlogFunnelStep[]; caption?: string };
   steps?: string[];
   /** The heading over a steps list. */
   stepsTitle?: string;
@@ -857,12 +905,12 @@ const GIVEAWAY_STATS: BlogPost = {
   title: "Is ClaudeCoupons fake? The evidence from 9 live Claude Pro giveaways",
   h1: "\"I think the website is fake\": the evidence from 9 live Claude Pro giveaways",
   metaDescription:
-    "Someone in today's giveaway room said ClaudeCoupons is fake and the winners are bots. Here is the evidence: every draw on video, the winners, how fast they claimed, your real odds, 65 countries and 21,736 visitors.",
+    "Someone in today's giveaway room said ClaudeCoupons is fake and the winners are bots. Here is the evidence: who the 28 winners were, how fast they claimed, your real odds, and the 1-in-10 pattern at every step.",
   summary:
-    "Someone in today's room said the site is fake and the winners are bots. Fair question, so here are the numbers: 9 giveaways, 28 winners, every draw on video, and what the data says about who wins, how fast, and your real odds.",
+    "Someone in today's room said the site is fake and the winners are bots. Fair question. Here is what the records show about who wins, how fast, and your real odds.",
   publishedAt: "2026-12-14T20:00:00Z",
-  updatedAt: "2026-12-14T20:00:00Z",
-  readingTime: "5 min read",
+  updatedAt: "2026-12-14T21:30:00Z",
+  readingTime: "4 min read",
   category: "Behind the scenes",
   badge: "With the evidence",
   featured: true,
@@ -873,8 +921,6 @@ const GIVEAWAY_STATS: BlogPost = {
     "claude pro giveaway odds",
     "free claude pro",
     "claude guest pass",
-    "claude referral link",
-    "how to win claude pro",
     "claudecoupons legit",
     "is claudecoupons fake",
   ],
@@ -883,224 +929,215 @@ const GIVEAWAY_STATS: BlogPost = {
   takeaways: [
     {
       mark: "yes",
-      title: "The draws are on video:",
-      text: "giveaways are filmed from inside the room and put on YouTube, every room stays open to read afterwards, and winners have said in the chat that their pass worked.",
-    },
-    {
-      mark: "yes",
       title: "Winners are people from the list:",
-      text: "on the list a median of 16 days before they won, 20 of 28 wrote in a room's chat, and they came from 17 countries.",
+      text: "they waited anywhere from a day to 72 days, and 20 of the 28 talked in a room's chat.",
     },
     {
       mark: "yes",
-      title: "Showing up is most of the game:",
-      text: "about 1 in 40 invited people come to the room, and in the room your chance has been between 1 in 20 and 1 in 5.",
-    },
-    {
-      mark: "yes",
-      title: "1 in 9 people who ever joined a room has won:",
-      text: "28 winners out of 249 different people.",
+      title: "About 1 in 10, at every step:",
+      text: "of visitors who join the list, of the list who come to a room, and of the room who win.",
     },
     {
       mark: "no",
-      title: "Leaving early is the one way to lose a win:",
-      text: "4 spots were re-drawn because a winner didn't claim in time or left the room.",
+      title: "The one way to lose a win:",
+      text: "leave before the room closes. 4 spots went to someone else that way.",
     },
   ],
-  faqHeading: "Giveaway numbers: questions",
+  faqHeading: "Questions",
   cta: {
     kicker: "Next giveaway",
-    title: "Get invited to the next live giveaway",
-    text: "Leave your email once. Every giveaway's invite comes to you until you win, and everyone in the room has the same chance.",
+    title: "See it for yourself",
+    text: "Leave your email once. Every giveaway's invite comes to you until you win, and anyone can watch a room without joining.",
     primary: { href: "/", label: "Invite me →" },
     secondary: { href: "/submit", label: "Share a spare pass" },
   },
   sections: [
     {
       id: "is-it-fake",
-      h2: "\"I think the website is fake\"",
+      h2: "A fair question",
+      quote: { text: "guys i think the website is fake", who: "Someone in today's room, a minute after the draw" },
       body: [
-        "Today's giveaway ended like the eight before it: three winners drawn, all three spots claimed, room closed. A minute later someone in the chat wrote: \"guys i think the website is fake\". Then that the winners were bots, and the question underneath it: if the winners are real people, why didn't they say anything?",
-        "It's a fair thing to ask. You join a room with sixty strangers, a name you don't know gets the prize, and you get nothing. Another person in the room answered before we could, pointing out that nobody here is charged anything, so what would a fake site even get out of it?",
-        "We'd rather show than tell. Here is what we can show, from the site's own records and the recordings.",
+        "Then: the winners are bots, and if they're real, why don't they ever say anything?",
+        "Fair. Sixty strangers, a name you don't know wins, you get nothing. So instead of saying \"we're real\", here is what nine giveaways of records actually show.",
+      ],
+      stats: [
+        { value: "9", label: "live giveaways since 1 Nov" },
+        { value: "28", label: "free weeks of Claude Pro claimed" },
+        { value: "249", label: "different people in the rooms" },
+        { value: "65", label: "countries they joined from" },
       ],
     },
     {
-      id: "the-evidence",
-      h2: "The evidence",
-      bullets: [
-        "Giveaways are filmed from inside the room, countdown, draw and claims, and put on our YouTube channel: six of the nine so far, with today's next. One recording (2 November) broke before the draw.",
-        "Every room stays up after it closes, read-only, with the winners, the map and the whole chat. Anyone can open it, signed in or not.",
-        "Winners are people from the list, not accounts made at draw time. The 28 winners had been on the list for a median of 16 days before they won, up to 72 days. 13 of them had been in more than one room.",
-        "Most winners talk. 20 of the 28 wrote in a room's chat at some point. Winners have confirmed it in the chat right after claiming: \"works for me\" on 1 November, \"yes it worked\" on 4 November.",
-        "To join a room you need the invite sent to an email address you confirmed yourself, and to win you have to be in the room and press Get my pass within 60 seconds. When a winner doesn't, the spot is drawn again in front of everyone. That has happened four times.",
-        "Winners come from 17 countries, from the United States and Brazil to Mongolia, Morocco and Ecuador. The odds in the table below are what you'd expect from a fair draw: whoever happens to be in the room.",
-        "Nothing is for sale to you. Joining the list and the giveaways is free. The site's only income is its sponsor line (a sponsor who pays for a week, or our own products), never the people in the room.",
-      ],
-      bodyAfter: [
-        "What we can't do is make winners speak. Many people win, claim their pass, and close the tab to go and use Claude. That's fine. But we heard the point: from now on we'll ask winners to say hello in the chat when they claim, so the room can see a real person on the other end.",
-      ],
-      callout: {
-        type: "note",
-        title: "Check it yourself",
-        text: "Join the next giveaway, or just open its room and watch without joining. The chat, the draw and the claims happen in front of you, and the recording goes up afterwards.",
-      },
-    },
-    {
-      id: "nine-giveaways",
-      h2: "Nine giveaways in six weeks",
+      id: "who-wins",
+      h2: "Who actually wins",
       body: [
-        "The first live Claude Pro giveaway ran on 1 November. Since then there have been nine, the latest one today, 14 December. Every one of them ended the same way: every spot claimed, room closed.",
-        "Together they gave away 28 free weeks of Claude Pro (one giveaway had a link with four spots). 249 different people have sat in a room, from 65 countries and 230 cities, and wrote 510 chat messages between them. Here is what we learned from the numbers.",
+        "If winners were made up, they'd look made up: fresh accounts, silent, from nowhere in particular. They don't.",
+      ],
+      charts: [
+        {
+          title: "How long winners had been on the list",
+          note: "Days from joining the list to winning, all 28 winners",
+          rows: [
+            { label: "0 to 3 days", value: 7, detail: "Joined and won within the week" },
+            { label: "4 to 14 days", value: 6 },
+            { label: "15 to 30 days", value: 8, emphasis: true, detail: "The most common wait" },
+            { label: "31 to 60 days", value: 4 },
+            { label: "61 to 72 days", value: 3, detail: "The longest wait: 72 days" },
+          ],
+          caption: "Newcomers and people who waited two months win alike, which is what a draw among the people in the room looks like.",
+        },
+      ],
+      points: [
+        { title: "20 of 28 talked", text: "wrote in a room's chat. Two confirmed it on the spot: \"works for me\" (1 Nov), \"yes it worked\" (4 Nov)." },
+        { title: "13 of 28 were regulars", text: "had been in more than one giveaway room." },
+        { title: "17 countries", text: "from the US (6 winners) and Brazil to Mongolia, Morocco and Ecuador." },
+        { title: "You can't win from nowhere", text: "you need the invite sent to an email you confirmed, and you must press Get my pass in the room within 60 seconds." },
       ],
       images: [
         {
-          src: `${STATS_IMG}/room-closed.jpg`,
-          alt: "Today's giveaway room after the draw: spots 1, 2 and 3 claimed, 60 people in the room from 30 countries, each shown with a first name and a flag",
-          caption: "Today's room, a few seconds after the draw: 3 spots claimed, 60 people, 30 countries.",
-          width: 1100,
-          height: 994,
+          src: `${STATS_IMG}/room-log.webp`,
+          alt: "Today's room log: the draw starting with 59 people, spot 1 drawn and won by Russ, spot 2 drawn and won by Ik, spot 3 drawn from 58 people, Russ claiming spot 1",
+          caption: "Today's room log, as everyone in it saw it. Spot 3 is drawn from 58 people, not 59: one person had just left.",
+          width: 760,
+          height: 478,
+          maxWidth: 507,
           label: "From the recording",
         },
       ],
     },
     {
+      id: "one-in-ten",
+      h2: "About 1 in 10, at every step",
+      body: [
+        "The pattern we didn't expect: from visitor to winner, roughly one in ten makes it through each step.",
+      ],
+      funnel: {
+        steps: [
+          { value: "21,736", label: "visitors to the site", rate: "last 3 months" },
+          { value: "1,959", label: "joined the giveaway list", rate: "9%" },
+          { value: "249", label: "came to a giveaway room", rate: "11%" },
+          { value: "28", label: "won a free week", rate: "11%" },
+        ],
+        caption: "Visitors from Vercel Web Analytics and list sign-ups for 15 Sep to 14 Dec; rooms and winners for all 9 giveaways, out of everyone on the list (2,205).",
+      },
+      bodyAfter: [
+        "The middle step is the one you control. About 3 in every 100 invited people come to a given room, and coming is most of the game.",
+      ],
+    },
+    {
       id: "your-odds",
       h2: "Your real odds",
-      body: [
-        "Everyone on the list is invited to every giveaway, close to 1,900 people now. If all of them came, each would have about a 1 in 630 chance. They don't. Between 2% and 4% of invited people join the room, and that changes everything for the ones who do.",
-        "When the countdown ends, the winners are drawn from the people in the room at that moment. That number has been between 18 and 59, so your chance in a three-spot giveaway has been between 1 in 20 and better than 1 in 5:",
+      body: ["Winners are drawn only from the people in the room at that moment, so your chance is spots divided by the room."],
+      charts: [
+        {
+          title: "People in the room when the draw started",
+          note: "Your chance in the room is written at the end of each bar",
+          rows: [
+            { label: "1 Nov", value: 23, display: "23 · 1 in 8", detail: "1,232 invited" },
+            { label: "2 Nov", value: 44, display: "44 · 1 in 15", detail: "1,248 invited" },
+            { label: "4 Nov", value: 19, display: "19 · 1 in 6", detail: "1,307 invited" },
+            { label: "10 Nov", value: 51, display: "51 · 1 in 17", detail: "1,398 invited" },
+            { label: "14 Nov (night)", value: 18, display: "18 · 1 in 5", detail: "04:42 UTC, 4 spots, 1,447 invited" },
+            { label: "27 Nov", value: 23, display: "23 · 1 in 8", detail: "1,617 invited" },
+            { label: "4 Dec", value: 40, display: "40 · 1 in 13", detail: "1,716 invited" },
+            { label: "11 Dec", value: 46, display: "46 · 1 in 15", detail: "1,850 invited" },
+            { label: "14 Dec", value: 59, display: "59 · 1 in 20", emphasis: true, detail: "Today: the biggest room yet, 1,892 invited" },
+          ],
+          caption: "3 spots each, except 14 November (4). A re-drawn spot is an extra chance for whoever is still in the room.",
+        },
       ],
-      table: {
-        columns: [
-          { key: "date", label: "Giveaway" },
-          { key: "invited", label: "Invited" },
-          { key: "room", label: "In the room" },
-          { key: "odds", label: "Your chance" },
-        ],
-        rows: [
-          { date: "1 Nov", invited: "1,232", room: "23", odds: "1 in 8" },
-          { date: "2 Nov", invited: "1,248", room: "44", odds: "1 in 15" },
-          { date: "4 Nov", invited: "1,307", room: "19", odds: "1 in 6" },
-          { date: "10 Nov", invited: "1,398", room: "51", odds: "1 in 17" },
-          { date: "14 Nov", invited: "1,447", room: "18", odds: "1 in 5" },
-          { date: "27 Nov", invited: "1,617", room: "23", odds: "1 in 8" },
-          { date: "4 Dec", invited: "1,716", room: "40", odds: "1 in 13" },
-          { date: "11 Dec", invited: "1,850", room: "46", odds: "1 in 15" },
-          { date: "14 Dec", invited: "1,892", room: "59", odds: "1 in 20" },
-        ],
-        caption: "Counted from the site's database. In the room: people there when the draw started. Every giveaway had 3 spots except 14 November, which had 4. A re-drawn spot gives the people still in the room another chance on top of this.",
-      },
       bodyAfter: [
-        "Add it all up and 28 of the 249 people who have ever joined a room have won, about 1 in 9. Winners leave the list, so everyone else keeps their invite for the next one.",
-        "The rooms are getting fuller, though: the three biggest were the last three. If that keeps up, the odds in the room will keep shrinking, and the answer is more links, not more people. More on that below.",
+        "Rooms are filling up: today's was the biggest yet. More people means longer odds, so the fix is more shared links, which is why we're working on sponsors.",
       ],
     },
     {
-      id: "when-people-arrive",
-      h2: "When people arrive",
-      body: [
-        "The room opens before the draw, and most people come in the last half hour. Of 420 arrivals across all nine giveaways:",
+      id: "timing",
+      h2: "Arrive 10 minutes early, stay until it closes",
+      charts: [
+        {
+          title: "When people joined the room",
+          note: "All 420 arrivals, minutes before the draw",
+          rows: [
+            { label: "30 to 60 min", value: 55, display: "55" },
+            { label: "10 to 30 min", value: 196, display: "196", emphasis: true, detail: "Almost half the room" },
+            { label: "5 to 10 min", value: 86, display: "86" },
+            { label: "Last 5 min", value: 75, display: "75", detail: "Cutting it close" },
+            { label: "Too late", value: 8, display: "8", detail: "Arrived after the draw had started" },
+          ],
+        },
+        {
+          title: "How fast winners claimed",
+          note: "Seconds from their name appearing to pressing Get my pass, all 28 claims",
+          rows: [
+            { label: "Under 5 s", value: 8, detail: "Fastest: 2.96 s" },
+            { label: "5 to 10 s", value: 13, emphasis: true, detail: "Median: 6.3 s" },
+            { label: "10 to 20 s", value: 6 },
+            { label: "20 to 60 s", value: 1, detail: "56 s, with 4 to spare" },
+          ],
+          caption: "Not shown: the 4 winners who didn't claim in time or left. Each spot was drawn again among the people still in the room.",
+        },
       ],
-      table: {
-        columns: [
-          { key: "when", label: "Joined the room" },
-          { key: "n", label: "People" },
-          { key: "share", label: "Share" },
-        ],
-        rows: [
-          { when: "30 to 60 minutes before the draw", n: "55", share: "13%" },
-          { when: "10 to 30 minutes before", n: "196", share: "47%" },
-          { when: "5 to 10 minutes before", n: "86", share: "20%" },
-          { when: "In the last 5 minutes", n: "75", share: "18%" },
-          { when: "After the draw had started", n: "8", share: "2%" },
-        ],
-      },
       bodyAfter: [
-        "Nobody has to be early: everyone in the room when the countdown ends has the same chance, whether they came an hour before or a minute before. But 75 people cut it to the last five minutes, and a few missed the draw by seconds. Coming ten minutes early costs nothing.",
-        "The time of day shows too. Eight giveaways ran between 17:00 and 21:00 UTC, which is evening in Europe and midday in the Americas, and drew 19 to 59 people. The one that ran at 04:42 UTC had 18 people and only 8 chat messages.",
+        "Early arrival doesn't raise your chance; everyone in the room at the draw is equal. It just means you're there. And keep the tab open until it says Room closed: a missed claim is re-drawn within seconds, only among those still present.",
+      ],
+      images: [
+        {
+          src: `${STATS_IMG}/room-claiming.webp`,
+          alt: "Today's draw in progress: spot 1 claimed by Russ, Ik from Kraków has 55 seconds to claim spot 2, spot 3 being drawn, 60 people in the room",
+          caption: "Mid-draw today: spot 1 claimed, spot 2's winner on the clock, spot 3 being drawn.",
+          width: 1188,
+          height: 440,
+          maxWidth: 792,
+          label: "From the recording",
+        },
       ],
     },
     {
-      id: "six-second-claim",
-      h2: "The 6-second claim",
-      body: [
-        "A winner has 60 seconds to press Get my pass. Most don't need anything close to that. The median winner claimed in 6.3 seconds, and 21 of the 28 claimed in under 10. The fastest took 2.96 seconds from their name appearing to the pass being theirs.",
-        "The slowest claim that still made it took 56 seconds, with 4 to spare. Not everyone made it: in four cases a spot was drawn again. Three times the winner didn't claim within the minute, and once the winner left the room before claiming. Each time the spot went to someone else who was still there, within seconds.",
-      ],
-      callout: {
-        type: "tip",
-        title: "Stay until the room closes",
-        text: "Keep the room open in a tab you can see until it says Room closed. If a winner misses their minute, the spot is drawn again among the people still in the room, and you can only win it if you are one of them.",
-      },
-    },
-    {
-      id: "around-the-world",
-      h2: "Around the world",
-      body: [
-        "People have joined from 65 countries. These are the countries with the most visits to a giveaway room, counting each person once per giveaway:",
-      ],
-      table: {
-        columns: [
-          { key: "country", label: "Country" },
-          { key: "n", label: "Room visits" },
-        ],
-        rows: [
-          { country: "United States", n: "49" },
-          { country: "Brazil", n: "32" },
-          { country: "Germany", n: "32" },
-          { country: "India", n: "26" },
-          { country: "Canada", n: "26" },
-          { country: "United Kingdom", n: "23" },
-          { country: "Poland", n: "17" },
-          { country: "Japan", n: "14" },
-          { country: "Spain", n: "14" },
-          { country: "France", n: "11" },
-        ],
-      },
-      bodyAfter: [
-        "Winners came from 17 different countries, from the United States (6 winners) to Mongolia, Morocco, Ecuador and Vietnam. Today's room alone had 30 countries in it, and the record is 33, on 11 December.",
+      id: "where-from",
+      h2: "Where everyone comes from",
+      charts: [
+        {
+          title: "Most room visits by country",
+          note: "Each person counted once per giveaway, top 8 of 65 countries",
+          rows: [
+            { label: "United States", value: 49 },
+            { label: "Brazil", value: 32 },
+            { label: "Germany", value: 32 },
+            { label: "India", value: 26 },
+            { label: "Canada", value: 26 },
+            { label: "United Kingdom", value: 23 },
+            { label: "Poland", value: 17 },
+            { label: "Japan", value: 14 },
+          ],
+        },
+        {
+          title: "Where site visitors were sent from",
+          note: "Visitors from other sites, last 3 months",
+          rows: [
+            { label: "Reddit", value: 2022, display: "~2,000", emphasis: true, detail: "reddit.com (1.9K) plus the Reddit app (122)" },
+            { label: "Google app (Android)", value: 857, display: "857" },
+            { label: "Google search", value: 425, display: "425" },
+            { label: "Bing", value: 372, display: "372" },
+            { label: "DuckDuckGo", value: 168, display: "168" },
+            { label: "ChatGPT", value: 157, display: "157", detail: "ChatGPT recommending a way to get Claude" },
+          ],
+          caption: "Vercel Web Analytics. Reddit sends more than every search engine together.",
+        },
       ],
     },
     {
-      id: "site-traffic",
-      h2: "Who comes to the site, and from where",
-      body: [
-        "Behind the rooms is the site itself. In the last three months 21,736 people visited ClaudeCoupons.com and opened 59,524 pages, a little under three each. A normal day brings 150 to 350 visitors. The biggest day so far was the weekend of the first live giveaway, at the start of November, with more than 500.",
-        "Most visitors land on the home page. These are the pages people come to most, by visitors:",
-      ],
-      table: {
-        columns: [
-          { key: "page", label: "Page" },
-          { key: "n", label: "Visitors" },
-        ],
-        rows: [
-          { page: "Home page (the next giveaway and the invite)", n: "18,000" },
-          { page: "Claude guest pass", n: "3,300" },
-          { page: "Referral codes", n: "2,700" },
-          { page: "Share a code", n: "1,500" },
-          { page: "Watch list", n: "785" },
-          { page: "Muse AI invite code", n: "608" },
-          { page: "Claude free trial", n: "438" },
-        ],
-        caption: "Vercel Web Analytics, last 3 months, to 14 December 2026. Rounded as Vercel shows them.",
-      },
-      bodyAfter: [
-        "Reddit sends the most people by far, about 1,900. After it come the Google app on Android phones (857), Google search (425), Bing (372) and DuckDuckGo (168). And a fun one: 157 people came from ChatGPT, which is now pointing people to free weeks of Claude.",
-      ],
-    },
-    {
-      id: "regulars",
-      h2: "The regulars and the mood in the room",
-      body: [
-        "Most people come once: 149 of the 249. But 100 have been to two or more giveaways, 42 to three or more, and two people have been in six of the nine rooms. You'll recognise some of them in the chat.",
-        "The chat is where the room comes alive. The busiest giveaway had 98 messages, and the most-used reaction on a chat line is ❤️ (39 times), ahead of 😂 (22) and 👍 (21). On the room itself, people sent 👋 39 times and 🎉 29 times, with 🤞 and 🍀 for luck.",
-        "Some records so far: the biggest room was today's, with 68 people joining and 59 in the room at the draw. The quickest giveaway went from first draw to Room closed in 19 seconds, on 11 December. The longest took 2 minutes 17 seconds, on 4 December, when one spot was drawn three times.",
+      id: "the-room",
+      h2: "The room itself",
+      points: [
+        { title: "510 chat messages", text: "98 in the busiest room. The night giveaway (04:42 UTC) had 8." },
+        { title: "❤️ beats 🎉", text: "most-used reaction on a chat line: ❤️ 39, 😂 22, 👍 21. On the room: 👋 39, 🎉 29." },
+        { title: "Fastest room: 19 s", text: "from first draw to all three claimed, on 11 December." },
+        { title: "Two people, six rooms", text: "of 249 people, 100 came more than once, two came to six of nine." },
       ],
       youtube: {
         id: "5VOkMcp2M9Y",
         title: "Free Claude Pro Guest Pass Giveaway: Live Draw, 3 Winners in 20 Seconds (Dec 11, 2026)",
-        caption: "The record-fast giveaway on 11 December: three winners drawn and all three spots claimed in about 20 seconds.",
+        caption: "The record-fast giveaway on 11 December, recorded from the room.",
         uploadDate: "2026-12-11",
         duration: "PT10M48S",
         description:
@@ -1108,48 +1145,40 @@ const GIVEAWAY_STATS: BlogPost = {
       },
     },
     {
-      id: "where-passes-come-from",
-      h2: "Where the passes come from",
+      id: "what-we-cant-prove",
+      h2: "What we can't prove, and what we'll change",
       body: [
-        "Every spot in a giveaway is a Claude guest pass that a Claude Pro or Max subscriber shared with us. Each link works for three people. So far 81 Claude links have been shared: 58 were used to the last spot, and 23 didn't work when they were tried, about 1 in 4.",
-        "A link that doesn't work is usually one that was already used, or one whose passes ran out. That's why links are checked by hand before a giveaway, and why a giveaway sometimes waits a day for a working one.",
-        "With close to 1,900 people on the list and about 60 in a room, the thing that would change the numbers most is simple: more links. One shared link is three more winners.",
+        "We can't make winners speak. Many claim and leave to go use Claude. So from now on we'll ask winners to say hello in the chat when they claim.",
+        "Everything else you can check yourself: rooms stay open to read after they close, six of the nine are on YouTube (one recording broke on 2 November; today's goes up next), and anyone can watch the next one live without joining.",
+        "And we don't sell you anything. The list and the giveaways are free; the only income is the sponsor line.",
       ],
       callout: {
         type: "highlight",
-        title: "Have a spare Claude pass?",
-        text: "Run /passes in Claude Code or open Settings in the Claude app, copy your link and share it here. It goes into the next live giveaway, and the room thanks you by name.",
+        title: "The odds get better with every shared link",
+        text: "81 Claude links have been shared so far; each one is three winners. Run /passes in Claude Code, copy your link and share it. The room thanks you by name.",
       },
     },
   ],
   faqs: [
     {
       q: "Is ClaudeCoupons legit?",
-      a: "Yes. Giveaways are recorded from the room and published on YouTube, every room stays open to read afterwards, and 28 people from 17 countries have won and claimed a free week of Claude Pro. Joining is free and nothing is sold to you.",
+      a: "Yes. 28 people from 17 countries have won and claimed a free week of Claude Pro in 9 live giveaways. Rooms stay open to read afterwards, recordings are on YouTube, and joining is free.",
     },
     {
       q: "Are the winners real people?",
-      a: "Yes. Winners must be on the list with an email they confirmed, be in the room at the draw and claim within 60 seconds. They had been on the list for a median of 16 days before winning, and 20 of the 28 wrote in a room's chat.",
+      a: "Yes. Winners must be on the list with an email they confirmed, be in the room at the draw and claim within 60 seconds. They waited between 0 and 72 days, and 20 of 28 wrote in a room's chat.",
     },
     {
-      q: "What are my chances of winning a Claude Pro giveaway?",
-      a: "If you are in the room when the draw starts, your chance has been between about 1 in 20 and 1 in 5, depending on how many people came. Of everyone who has ever joined a room, about 1 in 9 has won.",
+      q: "What are my chances of winning?",
+      a: "If you're in the room when the draw starts, between 1 in 20 and 1 in 5 so far, depending on how many came. Of everyone who has ever joined a room, about 1 in 9 has won.",
     },
     {
-      q: "Does joining the room early improve my chances?",
-      a: "No. Everyone in the room when the countdown ends has the same chance. Joining ten minutes early just makes sure you don't miss it.",
-    },
-    {
-      q: "What happens if a winner doesn't claim?",
-      a: "They have 60 seconds. If they don't claim, or they leave the room, the spot is drawn again among the people still in the room. It has happened four times in nine giveaways.",
-    },
-    {
-      q: "Do I lose my place if I miss a giveaway?",
-      a: "No. Everyone on the list is invited to every giveaway until they win.",
+      q: "Does joining the room early help?",
+      a: "No. Everyone in the room at the draw has the same chance. Ten minutes early just makes sure you don't miss it.",
     },
     {
       q: "Where do these numbers come from?",
-      a: "From the site's own records of the nine live giveaways between 1 November and 14 December 2026, counted on 14 December. They are totals only; nobody's name or email is in them.",
+      a: "The site's own records of the 9 live giveaways from 1 November to 14 December 2026, and Vercel Web Analytics for site visitors. They are totals only; nobody's email is in them.",
     },
   ],
 };
