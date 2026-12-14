@@ -1,7 +1,7 @@
 # Running a live draw
 
 Everything here runs from the repo root against **production**, with the production
-`.env.local` in place (ask Alex for it over a secure channel; never commit it, never email it).
+`.env.local` in place (ask Oleksandr for it over a secure channel; never commit it, never email it).
 `dns-fix.cjs` is required on Node 24 or the MongoDB connection fails.
 
 ```

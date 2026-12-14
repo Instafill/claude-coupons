@@ -29,7 +29,7 @@ function content(stopUrl) {
     "I wrote it all up, with the charts, the room logs and a recording:",
   ];
   const ps = "P.S. Every spot is a Claude guest pass someone shared. If you have a spare one, run /passes in Claude Code and share it with us: one link is three more winners.";
-  const text = [...paras, ...points.map(([a, b]) => `- ${a} ${b}`), ...after, POST, "Alex\nClaude Coupons", ps, `Stop these emails: ${stopUrl}`].join("\n\n");
+  const text = [...paras, ...points.map(([a, b]) => `- ${a} ${b}`), ...after, POST, "Oleksandr\nClaude Coupons", ps, `Stop these emails: ${stopUrl}`].join("\n\n");
   const p = (t) => `<p style="margin:0 0 16px;">${t.replace(/"([^"]+)"/g, "&ldquo;$1&rdquo;").replace(/'/g, "&rsquo;")}</p>`;
   const html = `
 <div style="font-family: Georgia, 'Times New Roman', serif; max-width: 560px; margin: 0 auto; color: #1f1e1d; font-size: 17px; line-height: 1.6;">
@@ -41,7 +41,7 @@ function content(stopUrl) {
   ${after.map(p).join("")}
   <a href="${POST}" style="display:block; margin: 0 0 8px;"><img src="${IMG}" width="560" alt="Sunday's giveaway room after the draw: all 3 spots claimed, 60 people from 30 countries" style="display:block; width:100%; max-width:560px; height:auto; border:1px solid #e6e1d8; border-radius:8px;"></a>
   <p style="margin: 16px 0 24px; font-family: system-ui, sans-serif;"><a href="${POST}" style="display:inline-block; background:#c9642f; color:#fff; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:600; font-size:16px;">Read what the data says</a></p>
-  ${p("Alex<br>Claude Coupons")}
+  ${p("Oleksandr<br>Claude Coupons")}
   <p style="margin:0 0 24px; color:#6e6a63; font-size:15px;">${ps}</p>
   <p style="font-family: system-ui, sans-serif; color:#6e6a63; font-size:13px;"><a href="${stopUrl}" style="color:#6e6a63;">Stop these emails</a> &mdash; one click, no questions.</p>
 </div>`;
@@ -79,7 +79,7 @@ function content(stopUrl) {
       try {
         await sgMail.send({
           to: w.email,
-          from: { email: "hello@claudecoupons.com", name: "Alex from Claude Coupons" },
+          from: { email: "hello@claudecoupons.com", name: "Oleksandr from Claude Coupons" },
           subject: c.subject, text: c.text, html: c.html,
           headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
         });

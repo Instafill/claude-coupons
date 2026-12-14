@@ -9,7 +9,7 @@ on Node 24. Never print, log or commit anything from `.env.local`.
 
 ## Running a live draw ("start all as usual")
 
-Whoever runs the draw (Alex or Eugene) usually gives one short prompt, for example
+Whoever runs the draw (Oleksandr or Eugene) usually gives one short prompt, for example
 "new code https://claude.ai/referral/XXXX send in 1h start all now as usual" or
 "new code https://claude.ai/referral/XXXX send now and draw in 40 min". The tools are in
 `scripts/show`; `scripts/show/README.md` has every command. "As usual" means these steps, in order,
@@ -33,7 +33,7 @@ without asking:
    recorder may run at a time.
 5. About 10 minutes before the draw: `show.cjs remind <drawId>`.
 6. If someone from the site shared the pass, send them a short personal email inviting them to
-   come and watch. Send it through SendGrid from `hello@claudecoupons.com` ("Alex from Claude
+   come and watch. Send it through SendGrid from `hello@claudecoupons.com` ("Oleksandr from Claude
    Coupons"), never from a personal Gmail, and never log their address. In the room they get a
    crown and a greeting.
 7. Report back with **full links**, never bare codes: the room
