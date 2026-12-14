@@ -329,6 +329,7 @@ export default function Room({
             onClaim={onClaim}
             onPassOn={onPassOn}
             onOutcome={onOutcome}
+            onChat={onChat}
           />
         )}
         {!myPass && myLoss && (
@@ -696,6 +697,7 @@ function MyWin({
   onClaim,
   onPassOn,
   onOutcome,
+  onChat,
 }: {
   pass: Pass;
   view: View;
@@ -703,9 +705,23 @@ function MyWin({
   onClaim: () => void;
   onPassOn: () => void;
   onOutcome: (passId: string, result: "claimed" | "dead") => void;
+  onChat: (text: string) => Promise<string | null>;
 }) {
   const [copied, setCopied] = useState(false);
   const [pressed, setPressed] = useState(false);
+  // The room just watched this person win, and people in the chat have asked whether winners
+  // are real. One tap says hello in the chat (the owner's promise, 2026-12-14).
+  const [hello, setHello] = useState<"idle" | "sending" | "sent">("idle");
+  const [helloError, setHelloError] = useState<string | null>(null);
+  const sayHello = async (text: string) => {
+    setHello("sending");
+    setHelloError(null);
+    const error = await onChat(text);
+    if (error) {
+      setHello("idle");
+      setHelloError(error);
+    } else setHello("sent");
+  };
 
   if (pass.status === "claiming") {
     const { left, of } = claimLeft(pass, view.t, view.claim);
@@ -819,6 +835,35 @@ function MyWin({
             </button>
           </>
         )}
+      </div>
+      <div className="mt-4 rounded-xl bg-[#eaf6ef] px-4 py-3">
+        <p className="text-[15px] font-semibold text-good">Say hello to the room</p>
+        <p className="mt-0.5 text-[14px] text-muted">
+          Everyone just watched you win. A quick hello in the chat shows them a real person is on the other end.
+        </p>
+        {hello === "sent" ? (
+          <p className="mt-2 text-[14px] font-semibold text-good">Sent to the chat. Thank you!</p>
+        ) : (
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={hello === "sending"}
+              onClick={() => sayHello(`👋 Hi everyone, I won spot ${pass.n}! Good luck to the rest of you.`)}
+              className="rounded-lg bg-good px-3.5 py-2 text-[14px] font-semibold text-white hover:brightness-90 disabled:opacity-60"
+            >
+              👋 Say hi
+            </button>
+            <button
+              type="button"
+              disabled={hello === "sending"}
+              onClick={() => sayHello(`🙏 Thank you to whoever shared this pass! I won spot ${pass.n}.`)}
+              className="rounded-lg border border-good/40 bg-surface px-3.5 py-2 text-[14px] font-semibold text-good hover:bg-white disabled:opacity-60"
+            >
+              🙏 Thank the person who shared it
+            </button>
+          </div>
+        )}
+        {helloError && <p className="mt-2 text-[13px] text-bad">{helloError}</p>}
       </div>
     </section>
   );
