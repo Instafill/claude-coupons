@@ -107,7 +107,13 @@ export interface BlogPoint {
 /** One block of an essay-layout post, in reading order. */
 export type EssayBlock =
   | { h2: string; id: string }
+  | { h3: string }
   | { p: string }
+  | { list: (string | { strong: string; text: string })[]; ordered?: boolean; title?: string }
+  | { table: NonNullable<BlogPostSection["table"]> }
+  | { note: { title: string; text: string } }
+  | { videos: BlogVideo[] }
+  | { cta: BlogCta }
   | { quote: BlogQuote }
   | { chart: BlogBarChart }
   | { image: BlogImage }
@@ -790,6 +796,7 @@ const LIVE_GIVEAWAYS: BlogPost = {
       body: [
         "So we changed the whole model. Links that come in are held, checked by hand, and given away live, in one room, at a set time:",
       ],
+      stepsTitle: "How a live giveaway works",
       steps: [
         "Everyone on the list gets an email invite with the time and a calendar invitation. Not the first fifty, everyone.",
         "Fifteen minutes before, the room opens. You join with your first name; the room shows your first name and city, a world map fills up, and there's a live chat.",
@@ -1077,6 +1084,28 @@ export const BLOG_POSTS: BlogPost[] = [
       "Looking for a Claude promo code? We verified every discount and active promotion. Here is the honest truth, the new $250 Cloud Session credit, Opus 5.5 resets, and 7-day Pro guest passes.",
     summary:
       "Anthropic does not offer standard promo codes at checkout, but active in-app promotions are live right now: a $250 Cloud Session credit, Opus 5.5 free limit resets, 7-day Pro guest passes, and $5,000+ in AWS Bedrock credits.",
+    takeaways: [
+      {
+        mark: "no",
+        title: "No coupon codes exist at checkout:",
+        text: "Claude uses Stripe with the coupon field turned off. Any site promising \"50% off codes\" is fake.",
+      },
+      {
+        mark: "yes",
+        title: "The best working way to try Claude Pro:",
+        text: "an official Claude guest pass, 7 days free with Claude Code and Cowork included.",
+      },
+      {
+        mark: "yes",
+        title: "For startups and developers:",
+        text: "$5,000+ through AWS Activate for Claude on Amazon Bedrock, or apply to Claude for Startups.",
+      },
+      {
+        mark: "yes",
+        title: "For nonprofits and labs:",
+        text: "Claude for Nonprofits offers Team seats at $8/user/month (60%+ off), plus grants for scientific researchers.",
+      },
+    ],
     publishedAt: "2026-09-01T08:00:00Z",
     updatedAt: "2026-09-25T17:30:00Z",
     readingTime: "10 min read",
