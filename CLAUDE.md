@@ -54,6 +54,26 @@ After the draw ("how did it go", "upload to yt"):
     time: send the video in pieces and join them in the page. Make it public and give the
     https://youtu.be/ link.
 
+## Sponsor outreach ("email tier A", "send to these 5")
+
+Eugene sells the weekly sponsor slot ($250 a week, $399 for two; https://claudecoupons.com/sponsor
+closes the sale). The prospect lists are `claudecoupons-sponsor-shortlist-100` (tiers A/B/C, in
+order) and `claudecoupons-founder-search-all-112`. They're kept on the operator's machine, not in
+the repo.
+
+- Send each email with `node --env-file=.env.local scripts/outreach/send.mjs --to <email>
+  --subject <subject> --body <file>`. It sends from hello@claudecoupons.com through SendGrid, with
+  replies going to the sender's inbox (default eugene@botmakers.net; `--reply-to` changes it). It
+  sends plain text without tracking, and keeps a local log so nobody gets a second first email.
+  Follow-ups need `--again`.
+- Show each email with `--dry` and get a yes before sending. Send one personal email per company,
+  to the founder by name, mentioning their product. Never send a bulk blast: the same domain
+  carries the draw invites, and spam complaints would hurt those too.
+- Use the templates and the answers to objections in the briefing:
+  https://claude.ai/artifact/JUbnqj9Ah83qDNzaSveezo. Use the live numbers on /sponsor and never
+  claim more than they show.
+- Follow up once, after 4 or 5 days, and then stop.
+
 ## House rules
 
 - No Russia: it is not on the room's map, and nobody tied to Russia goes on a sponsor or outreach
