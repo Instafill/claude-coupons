@@ -237,8 +237,17 @@ function LiveChat({
   useEffect(() => {
     const id = setInterval(() => {
       const el = list.current;
-      if (!el || atBottom.current) return;
-      if (Date.now() - lastInput.current < IDLE_FOLLOW_MS) return;
+      if (!el) return;
+      const idle = Date.now() - lastInput.current;
+      if (atBottom.current) {
+        // Following, but not at the bottom: a phone dropped a jump to the newest line (iOS
+        // ignores one made during a swipe's momentum or its bounce), and nothing else would
+        // put it right, so the chat froze part way up until a reload. Put it right here.
+        const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+        if (gap > 2 && idle > HAND_MS * 2) el.scrollTop = el.scrollHeight;
+        return;
+      }
+      if (idle < IDLE_FOLLOW_MS) return;
       atBottom.current = true;
       el.scrollTop = el.scrollHeight;
       setUnseen(0);
@@ -257,8 +266,14 @@ function LiveChat({
     const fresh = from === -1 ? lines.slice(-1) : lines.slice(from + 1);
     if (fresh.some((line) => line.kind === "chat" && !(meId && line.tile === meId))) playChat();
     seen.current = newest;
-    if (atBottom.current) el.scrollTop = el.scrollHeight;
-    else setUnseen((n) => n + 1);
+    if (atBottom.current) {
+      el.scrollTop = el.scrollHeight;
+      // Again once the new line has laid out (its avatar, a wrapped line on a phone): a jump
+      // made before that can stop short of the real bottom.
+      requestAnimationFrame(() => {
+        if (atBottom.current) el.scrollTop = el.scrollHeight;
+      });
+    } else setUnseen((n) => n + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [newest]);
 

@@ -1241,8 +1241,10 @@ export async function postChat(id: string, user: SessionUser, raw: unknown): Pro
   if (!Types.ObjectId.isValid(id)) return { ok: false, error: "This draw doesn't exist.", status: 404 };
   const text = cleanChat(raw);
   if (!text) return { ok: false, error: "Type a message first.", status: 400 };
-  if (containsBlockedCodeWord(text.replace(/\s/g, "")))
-    return { ok: false, error: "Codes can't go in the chat.", status: 400 };
+  // Word by word: run together, innocent words make one ("those who return" read as
+  // "...whoreturn" and was refused, with a message about codes).
+  if (text.split(/\s+/).some(containsBlockedCodeWord))
+    return { ok: false, error: "Let's keep the chat friendly: that word can't go in it.", status: 400 };
 
   await dbConnect();
   const [draw, entrant] = await Promise.all([
