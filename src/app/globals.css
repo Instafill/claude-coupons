@@ -278,3 +278,13 @@ body {
     transform: translate(-50%, -12px);
   }
 }
+
+/* The draw room is wider than every other page (up to 1440px, see draw/[id]/page.tsx). On
+   that page the header and footer take the room's width and drop their side padding, so the
+   logo lines up with the room's left edge and the nav with its right edge, as the header
+   lines up with the content on every other page. */
+body:has(#draw-room) > header,
+body:has(#draw-room) > footer {
+  max-width: min(1440px, calc(100vw - 3rem));
+  padding-inline: 0;
+}
