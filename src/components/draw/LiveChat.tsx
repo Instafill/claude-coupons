@@ -299,7 +299,7 @@ function LiveChat({
   };
 
   return (
-    <section className="flex h-[560px] min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:h-full">
+    <section className="flex h-[min(720px,calc(100dvh-5rem))] min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:h-full">
       <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
         <h2 className="text-[18px] font-semibold">Live chat</h2>
         <div className="flex items-center gap-2">

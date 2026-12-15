@@ -24,7 +24,7 @@ export function useFitToScreen(ref: RefObject<HTMLElement | null>) {
           return;
         }
         const top = Math.max(el.getBoundingClientRect().top, 12);
-        const height = `${Math.max(window.innerHeight - top - 12, 360)}px`;
+        const height = `${Math.max(window.innerHeight - top - 12, 480)}px`;
         if (el.style.height !== height) el.style.height = height;
       });
     };

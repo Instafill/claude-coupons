@@ -231,11 +231,11 @@ export default function Room({
   for (const r of view.reactions) reactionsOf.set(r.personId, [...(reactionsOf.get(r.personId) ?? []), r]);
 
   return (
-    <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.9fr)] lg:items-start">
+    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(480px,1.3fr)] lg:items-start">
       {/* On a desktop: the draw on the left, the chat the whole height of the screen on the
           right. On a phone this column dissolves, so the chat sits after the status and before
           the grid, which can run to hundreds of tiles. */}
-      <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+      <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
         {canJoin && (
           <JoinPanel
             ref={panelRef}
@@ -247,7 +247,7 @@ export default function Room({
           />
         )}
         {!joined && !view.spectator && !view.invited && (
-          <p className="rounded-xl border border-line bg-surface px-4 py-2.5 text-[14px] text-muted">
+          <p className="rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] leading-snug text-muted">
             You&rsquo;re watching this draw. Only people on the list can join; join it on the{" "}
             <Link href="/" className="font-semibold text-accent-dark underline">
               home page
@@ -256,8 +256,8 @@ export default function Room({
           </p>
         )}
         {!joined && view.closed && !view.spectator && view.invited && (
-          <section className="rounded-2xl border border-line bg-surface px-6 py-5">
-            <h2 className="text-[22px] font-semibold">You missed this draw</h2>
+          <section className="rounded-2xl border border-line bg-surface px-4 py-3">
+            <h2 className="text-[19px] font-semibold">You missed this draw</h2>
             <p className="mt-1 text-[15px] text-muted">
               You never took your spot, so you weren&rsquo;t in it. You keep your place in line, and we&rsquo;ll invite
               you to the next one.
@@ -266,15 +266,15 @@ export default function Room({
         )}
 
         {/* Status */}
-        <section className="rounded-2xl border border-line bg-surface px-5 py-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+        <section className="rounded-2xl border border-line bg-surface px-4 py-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-[12px] font-semibold tracking-wider text-accent-dark uppercase">
                 {view.test && "Test · "}Live draw{view.everyone && " · everyone on the list invited"} ·{" "}
                 {links === 1 ? "1 Claude Pro link" : `${links} Claude Pro links`}, {total}{" "}
                 {total === 1 ? "spot" : "spots"}
               </p>
-              <h1 className="mt-0.5 text-[30px] leading-tight font-bold tabular-nums">{headline}</h1>
+              <h1 className="mt-0.5 text-[26px] leading-tight font-bold tabular-nums">{headline}</h1>
             </div>
             <div className="flex flex-wrap gap-2 text-[13px] font-semibold">
               {view.spectator && (
@@ -304,7 +304,7 @@ export default function Room({
           )}
 
           {!view.closed && (
-            <p className="mt-2 text-[13px] text-muted">
+            <p className="mt-1.5 text-[12.5px] leading-snug text-muted">
               {view.me && view.me.joinAt > view.drawAt && !view.meEverWon
                 ? "You arrived after the draw started, so you're in for any spot that comes back. "
                 : ""}
@@ -313,7 +313,7 @@ export default function Room({
             </p>
           )}
 
-          <div className="mt-3 grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+          <div className="mt-2 grid gap-1.5 sm:grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
             {view.passes.map((pass) => (
               <PassChip key={pass.n} pass={pass} view={view} holder={pass.holder ? byId.get(pass.holder) : undefined} />
             ))}
@@ -333,8 +333,8 @@ export default function Room({
           />
         )}
         {!myPass && myLoss && (
-          <section className="rounded-2xl border border-line bg-surface px-6 py-5">
-            <h2 className="text-[22px] font-semibold">Spot {myLoss.n} went back to the room</h2>
+          <section className="rounded-2xl border border-line bg-surface px-4 py-3">
+            <h2 className="text-[19px] font-semibold">Spot {myLoss.n} went back to the room</h2>
             <p className="mt-1 text-[15px] text-muted">
               {myLoss.reason === "passed_on"
                 ? "You passed it on"
@@ -346,9 +346,9 @@ export default function Room({
           </section>
         )}
         {view.closed && joined && !view.meEverWon && (
-          <section className="rounded-2xl border border-line bg-surface px-6 py-5">
+          <section className="rounded-2xl border border-line bg-surface px-4 py-3">
             <p className="text-[12px] font-semibold tracking-wider text-accent-dark uppercase">This draw is over</p>
-            <h2 className="mt-1 text-[25px] font-semibold">Not this time</h2>
+            <h2 className="mt-0.5 text-[21px] font-semibold">Not this time</h2>
             <p className="mt-1 text-[15px] text-muted">
               The spots went to{" "}
               {view.passes
@@ -361,7 +361,7 @@ export default function Room({
         )}
 
         {/* The room */}
-        <section className="order-2 flex min-h-0 flex-col rounded-2xl border border-line bg-surface px-4 py-4">
+        <section className="order-2 flex min-h-0 flex-col rounded-2xl border border-line bg-surface px-3 py-3">
           <div className="mb-1 flex items-baseline justify-between">
             <h2 className="text-[16px] font-semibold">In the room</h2>
             <span className="text-[13px] text-muted tabular-nums">
@@ -379,7 +379,7 @@ export default function Room({
                     ? tiny
                       ? "grid-cols-[repeat(auto-fill,minmax(44px,1fr))]"
                       : "grid-cols-[repeat(auto-fill,minmax(52px,1fr))]"
-                    : "grid-cols-[repeat(auto-fill,minmax(70px,1fr))]"
+                    : "grid-cols-[repeat(auto-fill,minmax(62px,1fr))]"
                 }`}
               >
                 {canJoin && <GhostTile draft={draft} onClick={onJoin} compact={compact} />}
@@ -407,14 +407,14 @@ export default function Room({
         </section>
 
         {/* Where everyone is, under the room. */}
-        <section className="order-3 rounded-2xl border border-line bg-surface px-4 py-3">
+        <section className="order-3 rounded-2xl border border-line bg-surface px-3 py-2.5">
           <div className="mb-1.5 flex items-baseline justify-between">
             <h2 className="text-[15px] font-semibold">Where the room is</h2>
             <span className="text-[13px] text-muted">
               {countries} {countries === 1 ? "country" : "countries"}
             </span>
           </div>
-          <div className="mx-auto max-w-[560px]">
+          <div className="mx-auto max-w-[440px]">
             <WorldMap pins={pins} />
           </div>
         </section>
@@ -513,7 +513,8 @@ function PassChip({ pass, view, holder }: { pass: Pass; view: View; holder?: Per
   let text: string;
   let tone = "text-muted";
   if (pass.status === "claimed") {
-    text = `${holder?.me ? "You" : holder?.name} · claimed ✓`;
+    // The tick rides on the label, so the name keeps the whole line in a narrow chip.
+    text = holder?.me ? "You" : (holder?.name ?? "");
     tone = "text-good";
   } else if (pass.status === "claiming") {
     const { left } = claimLeft(pass, view.t, view.claim);
@@ -531,7 +532,7 @@ function PassChip({ pass, view, holder }: { pass: Pass; view: View; holder?: Per
     text = !view.drawStarted ? "Drawn when the countdown ends" : pass.history.length ? "Coming back…" : "Up next";
   }
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-line bg-paper px-2.5 py-1.5">
       {holder ? (
         <Avatar photo={holder.photo} seed={holder.seed} name={holder.name} size={30} />
       ) : (
@@ -540,9 +541,10 @@ function PassChip({ pass, view, holder }: { pass: Pass; view: View; holder?: Per
         </span>
       )}
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+        <p className="truncate text-[10.5px] font-semibold tracking-wider text-muted uppercase">
           Spot {pass.n}
-          {pass.history.length > 0 && ` · re-drawn ×${pass.history.length}`}
+          {pass.status === "claimed" && " ✓"}
+          {pass.history.length > 0 && " · re-drawn"}
         </p>
         <p className={`truncate text-[14px] font-semibold tabular-nums ${tone}`}>{text}</p>
       </div>
@@ -774,7 +776,7 @@ function MyWin({
     return (
       <section className="draw-pop rounded-2xl border-2 border-good bg-surface px-6 py-5">
         <p className="text-[12px] font-semibold tracking-wider text-good uppercase">Spot {pass.n} · claimed</p>
-        <h2 className="mt-1 text-[25px] font-semibold">Getting your Claude guest pass…</h2>
+        <h2 className="mt-0.5 text-[21px] font-semibold">Getting your Claude guest pass…</h2>
       </section>
     );
   }
@@ -783,7 +785,7 @@ function MyWin({
   return (
     <section className="draw-pop rounded-2xl border-2 border-good bg-surface px-6 py-5">
       <p className="text-[12px] font-semibold tracking-wider text-good uppercase">Spot {pass.n} · claimed</p>
-      <h2 className="mt-1 text-[25px] font-semibold">Here&rsquo;s your Claude guest pass</h2>
+      <h2 className="mt-0.5 text-[21px] font-semibold">Here&rsquo;s your Claude guest pass</h2>
       <p className="mt-3 rounded-xl border border-line bg-paper px-4 py-3 font-mono text-[15px] break-all">{display}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <a
