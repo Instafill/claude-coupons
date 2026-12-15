@@ -68,6 +68,22 @@ function nextDue(s: DrawView, now: number): number {
 }
 
 /**
+ * What the room's clock shows at `now`: while this reads the same, nothing on the page depends
+ * on the time and there is nothing to draw again. A sweep and a claim's ring move all the time,
+ * and pop-ups and reactions leave to the moment, so those get every tick; the rest of a draw is
+ * a countdown that changes once a second.
+ */
+function frame(s: Full, shown: Shown[], now: number): string {
+  const moving =
+    !!s.sweep ||
+    s.spots.some((spot) => spot.status === "claiming") ||
+    shown.some((r) => now - r.at < REACTION_MS + 400) ||
+    s.people.some((p) => now - p.joinedAt < TOAST_MS + 400);
+  if (moving) return String(now);
+  return s.status === "open" ? clock((s.drawAt - now) / 1000) : String(Math.floor(now / 1000));
+}
+
+/**
  * The room's people as tiles. A person whose tile reads the same as last time keeps the very
  * same object, so with hundreds in the room only the tiles that changed draw again.
  */
@@ -279,7 +295,13 @@ export default function LiveDraw({ initial: first, known, place }: { initial: Dr
     const view: Full = { ...answer, people };
     latest.current = view;
     setServer(view);
-    setPeople(toPeople(people, new Set(answer.absent), answer.viewer.id, heldPeople.current));
+    // News is read at the time it came, not at the clock's last turn.
+    setNow(answer.now);
+    const tiles = toPeople(people, new Set(answer.absent), answer.viewer.id, heldPeople.current);
+    // Nobody came, left or changed: the same list, so nothing built from it is built again.
+    setPeople((held) =>
+      held.length === tiles.length && held.every((person, i) => person === tiles[i]) ? held : tiles
+    );
     if (answer.chat.length) {
       lastChatAt.current = Math.max(lastChatAt.current, ...answer.chat.map((line) => line.at));
       setChat((held) => mergeChat(held, answer.chat));
@@ -338,9 +360,21 @@ export default function LiveDraw({ initial: first, known, place }: { initial: Dr
     };
   }, [poll]);
 
-  // The clock the room is drawn on.
+  // The clock the room is drawn on: looked at five times a second, so a countdown turns over on
+  // time, but the room is only drawn again when what the clock shows has changed.
+  const shownNow = useRef(shown);
   useEffect(() => {
-    const tick = setInterval(() => setNow(Date.now() + offset.current), 200);
+    shownNow.current = shown;
+  }, [shown]);
+  useEffect(() => {
+    let last = "";
+    const tick = setInterval(() => {
+      const at = Date.now() + offset.current;
+      const next = frame(latest.current, shownNow.current, at);
+      if (next === last) return;
+      last = next;
+      setNow(at);
+    }, 200);
     return () => clearInterval(tick);
   }, []);
 

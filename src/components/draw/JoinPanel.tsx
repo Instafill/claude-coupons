@@ -315,20 +315,20 @@ export function GhostTile({ draft, onClick, compact }: { draft: Draft; onClick: 
       type="button"
       data-tile="ghost"
       onClick={onClick}
-      className="draw-ghost relative flex flex-col items-center rounded-xl border-2 border-dashed border-accent bg-[#fdf5f0] px-1 pt-3 pb-2 text-center"
+      className="draw-ghost relative flex flex-col items-center rounded-xl border-2 border-dashed border-accent bg-[#fdf5f0] px-1 pt-2 pb-1 text-center"
     >
       <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-bad px-1.5 text-[10px] leading-4 font-bold whitespace-nowrap text-white uppercase">
         Not in yet
       </span>
       <span
         className="flex items-center justify-center opacity-60"
-        style={{ width: compact ? 36 : 46, height: compact ? 36 : 46 }}
+        style={{ width: compact ? 29 : 37, height: compact ? 29 : 37 }}
       >
         <Avatar
           photo={draft.usePhoto ? draft.photo : undefined}
           seed={draft.seed}
           name={draft.name || "Your spot"}
-          size={compact ? 26 : 36}
+          size={compact ? 21 : 29}
         />
       </span>
       <span className={`mt-1 w-full truncate leading-tight font-semibold ${compact ? "text-[11px]" : "text-[13px]"}`}>

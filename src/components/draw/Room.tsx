@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import type { ChatLine } from "@/lib/draw";
 import { GRACE_SECONDS } from "@/lib/drawRules";
@@ -117,7 +117,7 @@ export default function Room({
     if (pass.holder) holderOf.set(pass.holder, pass);
     for (const h of pass.history) missed.add(h.id);
   }
-  const byId = new Map(view.people.map((p) => [p.id, p]));
+  const byId = peopleById;
   const meId = view.me?.id;
   const myPass = meId ? holderOf.get(meId) : undefined;
   const myLoss = meId
@@ -127,7 +127,10 @@ export default function Room({
   // Tiles shrink as the room fills, so a few hundred people still fit beside the chat.
   const compact = view.people.length > 24;
   const tiny = view.people.length > 120;
-  const countries = new Set(view.people.filter((p) => !p.left).map((p) => p.country)).size;
+  const countries = useMemo(
+    () => new Set(view.people.filter((p) => !p.left).map((p) => p.country)).size,
+    [view.people]
+  );
 
   let headline: string;
   if (!view.drawStarted) headline = `Draw in ${clock(view.drawAt - t)}`;
@@ -156,10 +159,14 @@ export default function Room({
   // Newest first, so every arrival lands at the head of the grid where it is seen. The
   // visitor's own tile is the one exception: it stays pinned in front of everyone, in the
   // place the dashed "your spot" held before they joined.
-  const seated = view.people
-    .map((person, index) => ({ person, index }))
-    .sort((a, b) => Number(!!b.person.me) - Number(!!a.person.me) || b.index - a.index)
-    .map(({ person }) => person);
+  const seated = useMemo(
+    () =>
+      view.people
+        .map((person, index) => ({ person, index }))
+        .sort((a, b) => Number(!!b.person.me) - Number(!!a.person.me) || b.index - a.index)
+        .map(({ person }) => person),
+    [view.people]
+  );
 
   // FLIP: when someone arrives, every tile after them moves along one place. Note where each
   // tile sat, let the new layout land, then start each from its old spot and let it slide.
@@ -169,7 +176,8 @@ export default function Room({
   const gridRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const spots = useRef(new Map<string, { x: number; y: number }>());
-  const orderKey = `${canJoin ? "ghost," : ""}${seated.map((p) => p.id).join(",")}`;
+  const seatedKey = useMemo(() => seated.map((p) => p.id).join(","), [seated]);
+  const orderKey = `${canJoin ? "ghost," : ""}${seatedKey}`;
   useLayoutEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -377,9 +385,9 @@ export default function Room({
                 className={`grid gap-1.5 px-1 pt-2.5 pb-1 ${
                   compact
                     ? tiny
-                      ? "grid-cols-[repeat(auto-fill,minmax(44px,1fr))]"
-                      : "grid-cols-[repeat(auto-fill,minmax(52px,1fr))]"
-                    : "grid-cols-[repeat(auto-fill,minmax(62px,1fr))]"
+                      ? "grid-cols-[repeat(auto-fill,minmax(38px,1fr))]"
+                      : "grid-cols-[repeat(auto-fill,minmax(46px,1fr))]"
+                    : "grid-cols-[repeat(auto-fill,minmax(54px,1fr))]"
                 }`}
               >
                 {canJoin && <GhostTile draft={draft} onClick={onJoin} compact={compact} />}
@@ -583,7 +591,7 @@ const Tile = memo(function Tile({
   /** Only on the visitor's own tile: opens the name-and-picture editor (called with true). */
   onEdit?: (open: boolean) => void;
 }) {
-  const avatar = tiny ? 22 : compact ? 26 : 36;
+  const avatar = tiny ? 18 : compact ? 21 : 29;
   const ringBox = avatar + 8;
 
   let look = "border-line bg-surface";
@@ -624,7 +632,7 @@ const Tile = memo(function Tile({
           }
         },
       })}
-      className={`group relative flex flex-col items-center rounded-xl border px-1 pt-2.5 pb-1.5 text-center transition-[background-color,border-color,scale,box-shadow] duration-150 ${look} ${
+      className={`group relative flex flex-col items-center rounded-xl border px-1 pt-2 pb-1 text-center transition-[background-color,border-color,scale,box-shadow] duration-150 ${look} ${
         person.left && !pass ? "opacity-40 grayscale" : ""
       } ${fresh ? "draw-arrive" : ""} ${onEdit ? "cursor-pointer hover:shadow-md focus-visible:outline-2 focus-visible:outline-accent" : ""}`}
     >
@@ -638,7 +646,7 @@ const Tile = memo(function Tile({
       )}
       {badge && (
         <span
-          className={`absolute -top-2 left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-bold whitespace-nowrap uppercase ${badge.cls}`}
+          className={`absolute -top-2 left-1/2 -translate-x-1/2 rounded-full leading-4 font-bold whitespace-nowrap uppercase ${compact ? "px-1 text-[8.5px]" : "px-1.5 text-[10px]"} ${badge.cls}`}
         >
           {badge.text}
         </span>

@@ -21,9 +21,9 @@ export const dynamic = "force-dynamic";
 export default async function DrawPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await getUser();
-  const view = await roomFor(id, user);
+  const [view, sponsorSlug] = await Promise.all([roomFor(id, user), sponsorOf(id)]);
   if (!view) notFound();
-  const sponsor = sponsorFor(await sponsorOf(id));
+  const sponsor = sponsorFor(sponsorSlug);
   const entries: RoomSponsorEntry[] = [
     {
       key: sponsor.slug,
