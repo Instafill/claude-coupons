@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import Article, { type Fact, FactTable } from "@/components/Article";
 import { GUEST_PASS_FAQS } from "@/lib/faqs";

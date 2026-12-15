@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { BUILDERSHQ, buildershqUrl } from "@/lib/buildershq";
 import { KITCUT, kitcutUrl } from "@/lib/kitcut";

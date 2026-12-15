@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getAllPosts, formatDate, getAuthorInitials } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState } from "react";
 import { useActionState } from "react";
 

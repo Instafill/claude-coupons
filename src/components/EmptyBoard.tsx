@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { DEFAULT_DEAL, type Deal } from "@/lib/deals";
 

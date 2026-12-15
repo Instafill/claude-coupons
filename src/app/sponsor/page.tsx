@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { peopleServed } from "@/lib/draw";
 import { queueSize } from "@/lib/queue";

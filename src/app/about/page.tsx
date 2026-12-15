@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import { GUEST_PASS_DOC, SITE_URL } from "@/lib/seo";
 

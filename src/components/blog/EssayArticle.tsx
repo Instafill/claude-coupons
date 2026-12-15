@@ -2,7 +2,7 @@
 // text, a plain header (title, subtitle, byline), and figures that sit in the flow of the text
 // without frames. Nothing boxed, no table of contents, no badges: it is read top to bottom.
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 import type {
   BlogBarChart,

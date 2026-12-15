@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 // Where the confirm and stop links land. Not indexed and not in the sitemap: it says nothing
 // useful to anyone who did not arrive from an email of ours.
