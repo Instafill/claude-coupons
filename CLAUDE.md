@@ -2,7 +2,7 @@
 
 **Since 2026-12-16 claudecoupons.com runs the Go port, not this repo** (owner: "swap node with go
 and use go in production"). Pushing here deploys nothing (`vercel.json` turns git deploys off).
-- The site's code is https://github.com/ogamaniuk/claude-coupons-go (kept on kc-local at
+- The site's code is https://github.com/Instafill/claude-coupons-go (kept on kc-local at
   `~/goexp/go`). Its `web/` is this repo's front end as a static export; `internal/` is the back end.
   Front-end and API changes go there, not here. Read its PORT.md first.
 - Push to its `main` on GitHub deploys: GitHub Actions builds on kc-local (runner `kc-local-cc`,
