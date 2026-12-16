@@ -5,8 +5,10 @@ and use go in production"). Pushing here deploys nothing (`vercel.json` turns gi
 - The site's code is https://github.com/ogamaniuk/claude-coupons-go (kept on kc-local at
   `~/goexp/go`). Its `web/` is this repo's front end as a static export; `internal/` is the back end.
   Front-end and API changes go there, not here. Read its PORT.md first.
-- It deploys from a clean `git archive` of its `main`, with `.vercel/project.json` copied from this
-  repo (same Vercel project `claude-coupons`, same env vars), via `vercel deploy --prod`.
+- Push to its `main` on GitHub deploys: GitHub Actions builds on kc-local (runner `kc-local-cc`,
+  systemd `ghr@cc`, back by itself after a reboot) and uploads the prebuilt output to the Vercel
+  project `claude-coupons` (same env vars), so Vercel bills no build minutes. Its CLAUDE.md has the
+  details. `VERCEL_TOKEN` in this repo's `.env.local` is the copy of that repo's secret.
 - Bookmark of the last Node production: https://claudecoupons-node-bookmark.vercel.app
   (deployment dpl_BcbcQqnfDHjWBxcHusfJa7XvGkm4, git tag `node-final-2026-12-16` = 9eb549f).
   To go back to Node: `vercel promote https://claudecoupons-node-bookmark.vercel.app --yes`.
