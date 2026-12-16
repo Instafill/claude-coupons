@@ -1,7 +1,19 @@
 # ClaudeCoupons: notes for Claude Code
 
-Next.js 16 + MongoDB on Vercel. Pushing to `main` deploys claudecoupons.com. Other sessions also
-push to `main`, so run `git pull` before you read or change code.
+**Since 2026-12-16 claudecoupons.com runs the Go port, not this repo** (owner: "swap node with go
+and use go in production"). Pushing here deploys nothing (`vercel.json` turns git deploys off).
+- The site's code is https://github.com/ogamaniuk/claude-coupons-go (kept on kc-local at
+  `~/goexp/go`). Its `web/` is this repo's front end as a static export; `internal/` is the back end.
+  Front-end and API changes go there, not here. Read its PORT.md first.
+- It deploys from a clean `git archive` of its `main`, with `.vercel/project.json` copied from this
+  repo (same Vercel project `claude-coupons`, same env vars), via `vercel deploy --prod`.
+- Bookmark of the last Node production: https://claudecoupons-node-bookmark.vercel.app
+  (deployment dpl_BcbcQqnfDHjWBxcHusfJa7XvGkm4, git tag `node-final-2026-12-16` = 9eb549f).
+  To go back to Node: `vercel promote https://claudecoupons-node-bookmark.vercel.app --yes`.
+- This repo stays for the operator scripts (`scripts/show`, `scripts/outreach`, `scripts/seed.mjs`).
+  They talk to the same database and keep working.
+
+Other sessions also push to `main`, so run `git pull` before you read or change code.
 
 Database scripts run from the repo root, against **production**:
 `node --env-file=.env.local --require ./dns-fix.cjs <script>`. Without `dns-fix.cjs`, MongoDB fails
